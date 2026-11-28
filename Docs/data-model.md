@@ -1,0 +1,341 @@
+# Контракт кода и данных — МонстрИнвест
+
+> **Версия 1.0 · 28.11.2026**
+> Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
+> Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
+
+Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+---
+
+## 1. Общие правила C#
+
+| Правило | Пример | Почему |
+|---|---|---|
+| Имена классов, методов, свойств, событий — `PascalCase` | `CandidateGenerator`, `HireCandidate()` | Стандарт C# |
+| Приватные поля — `_camelCase` | `private int _slotsLeft;` | Сразу видно, что это поле класса, а не локальная переменная |
+| Локальные переменные и параметры — `camelCase` | `int slotCost` | Стандарт C# |
+| Константы — `PascalCase` | `private const int MaxCandidates = 5;` | Стандарт C# |
+| Интерфейсы начинаются с `I` | `IScreen` | Стандарт C# |
+| Один класс — один файл, имя файла = имя класса | `SeededRandom.cs` | Unity требует этого для `MonoBehaviour` и `ScriptableObject`; для остальных — ради порядка |
+| Идентификаторы в коде — на английском, комментарии — на русском | | Код читают инструменты, комментарии — мы |
+| Поля для Inspector — `[SerializeField] private`, не `public` | `[SerializeField] private int _baseSalary;` | Inspector видит поле, а другой код случайно его не изменит |
+| Никаких «магических чисел» | Баланс — в `BalanceConfig`, константы алгоритмов — `const` с именем | Числа меняются в одном месте, и понятно, что они значат |
+| Никаких `FindObjectOfType` / `FindFirstObjectByType`, синглтонов и изменяемых `static`-полей | Ссылки — через `[SerializeField]` и `Bootstrap` | В Unity 6.6 включён Fast Enter Play Mode: `static`-поля **не сбрасываются** между запусками Play |
+| Случайность — **только** через `SeededRandom` | `UnityEngine.Random` и `System.Random` в `Core` запрещены | Одинаковый seed = одинаковая игра, тесты стабильны |
+| Никакого видимого игроку текста в коде и в UXML | Только ключи локализации (раздел 7) | Игра на двух языках с первого дня |
+| `Debug.Log` в коммите — только в `Scripts/Game/Debug/` или под `#if UNITY_EDITOR \|\| DEVELOPMENT_BUILD` | | Не засоряем Console и релизную сборку |
+
+---
+
+## 2. Сборки (asmdef) и зависимости
+
+Зависимости идут **только в одну сторону**: `Game → Core`. `Core` ничего не знает про экраны.
+
+| Сборка | Папка | Может ссылаться на | Нельзя |
+|---|---|---|---|
+| `MonstrInvest.Core` | `Assets/_Project/Scripts/Core/` | `UnityEngine` (только ради `ScriptableObject` и `[Serializable]`) | `UnityEngine.UIElements`, `MonoBehaviour`, `UnityEditor`, `MonstrInvest.Game` |
+| `MonstrInvest.Game` | `Assets/_Project/Scripts/Game/` | `MonstrInvest.Core`, UI Toolkit, Localization, Input System | `UnityEditor` |
+| `MonstrInvest.Editor` | `Assets/_Project/Scripts/Editor/` | `Core`, `Game`, `UnityEditor` | Попадать в сборку игры (Include Platforms: только Editor) |
+| `MonstrInvest.Tests.EditMode` | `Assets/_Project/Tests/EditMode/` | `MonstrInvest.Core` (при необходимости `Game`), NUnit | Попадать в сборку игры |
+
+- Namespace = имя сборки: `MonstrInvest.Core`, `MonstrInvest.Game`, `MonstrInvest.Editor`, `MonstrInvest.Tests`.
+- Подпапки **не** добавляют часть к namespace: класс в `Core/Interview/` живёт в `MonstrInvest.Core`. Так не придётся писать длинные `using`.
+- Что `Core` не использует `UnityEngine.UIElements` и `MonoBehaviour`, проверяем на ревью.
+
+---
+
+## 3. Структура папок
+
+Внутри каждого слоя папки разложены **по фичам** (F1–F10 из GDD, раздел 17).
+
+```
+Docs/                         ← документы (в корне репозитория, рядом с Assets/)
+  GDD.md
+  data-model.md
+  DECISIONS.md
+  PLAYTESTS.md
+  CREDITS.md
+Assets/
+  _Project/
+    Scripts/
+      Core/                   ← MonstrInvest.Core.asmdef
+        Common/               SeededRandom, общие типы
+        Candidates/           F1: определения видов, черт, вакансий; генератор
+        Interview/            F3: пул вопросов, подбор ответа, блокнот
+        Offer/                F4: оффер, мотивация, найм, отказы
+        Events/               F5: события, условия, эффекты, лог причин
+        Economy/              F6: продуктивность, выручка, расходы
+        Calendar/             F6: недели, месяц, этапы
+        Company/              CompanyState и метрики
+        Balance/              BalanceConfig
+      Game/                   ← MonstrInvest.Game.asmdef
+        Bootstrap/            сборщик сцены
+        Flow/                 GameFlow — какой экран сейчас
+        Screens/<Фича>/       контроллеры экранов
+        Components/           контроллеры повторяющихся UI-элементов
+        Audio/                F9
+        Debug/                F7
+      Editor/                 ← MonstrInvest.Editor.asmdef (инструменты редактора)
+    UI/
+      PanelSettings.asset
+      Theme/                  тема .tss
+      Styles/                 Variables.uss, Common.uss
+      Screens/<Фича>/         <Фича>Screen.uxml + .uss
+      Components/             ResumeCard.uxml + .uss и т.п.
+      Fonts/                  Font Asset с кириллицей
+    Data/                     ← ассеты ScriptableObject (контент)
+      Species/
+      Traits/
+      Signals/                ответы-«сигналы» черт
+      QuestionTypes/
+      Vacancies/
+      Events/
+      Candidates/             ручные «звёздные» кандидаты
+      Balance/
+    Localization/             таблицы строк и локали
+    Scenes/                   MainMenu.unity, Game.unity
+    Prefabs/  Art/  Audio/  Settings/
+    Tests/EditMode/           ← MonstrInvest.Tests.EditMode.asmdef
+  ThirdParty/                 сторонние ассеты
+```
+
+---
+
+## 4. Определения (контент) — `ScriptableObject`
+
+Определения — это то, что мы **настраиваем в редакторе**. Во время игры они **только читаются**.
+
+Общие правила:
+- Имя класса заканчивается на `Definition`, ассет лежит в своей папке в `Data/`.
+- У каждого определения есть поле `Id` (раздел 6). Сохранения хранят `Id`, а не ссылку на ассет.
+- Поля — `[SerializeField] private`, наружу — свойства только для чтения: `public string Id => _id;`.
+- Видимые игроку тексты — только ключи локализации (поля с окончанием `Key`).
+
+### 4.1. `SpeciesDefinition` — вид монстра (F1)
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `species_vampire` |
+| `NameKey` | `string` | `species.vampire.name` |
+| `TypicalTraits` | `List<WeightedTrait>` | Какие черты чаще встречаются у вида и с каким весом |
+| `FirstNameKeys` | `List<string>` | Ключи имён для генератора |
+| `PlaceholderColor` | `Color` | Цвет заглушки портрета, пока нет арта |
+
+`WeightedTrait` — `[Serializable]` класс: `Trait` (`TraitDefinition`), `Weight` (`int`, > 0).
+
+### 4.2. `TraitDefinition` — черта (F1)
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `trait_conflict` |
+| `NameKey` | `string` | `trait.conflict.name` — видно только в отладке и в отчёте |
+| `Polarity` | `TraitPolarity` | `Buff` / `Debuff` |
+| `RoleModifiers` | `List<RoleModifier>` | Множитель продуктивности для конкретных вакансий |
+| `DefaultModifier` | `float` | Множитель для остальных вакансий (обычно `1`) |
+| `TeamMoraleDelta` | `int` | Сколько черта даёт или отнимает у морали команды в неделю |
+
+`RoleModifier` — `[Serializable]`: `Vacancy` (`VacancyDefinition`), `ProductivityMultiplier` (`float`).
+
+### 4.3. `TraitSignalsDefinition` — как черта проявляется в ответах (F3)
+Лежит в `Data/Signals/`, **отдельно** от черты, чтобы тексты и баланс правили разные люди без конфликтов.
+
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `signals_conflict` |
+| `Trait` | `TraitDefinition` | Чья это черта |
+| `Fragments` | `List<AnswerFragment>` | Варианты ответов |
+
+`AnswerFragment` — `[Serializable]`:
+| Поле | Тип | Смысл |
+|---|---|---|
+| `QuestionType` | `QuestionTypeDefinition` | На какой тип вопроса это ответ |
+| `Honesty` | `HonestyFilter` | `Any` / `OnlyWhenLying` / `OnlyWhenHonest` |
+| `TextKey` | `string` | `answer.conflict.personal.01` |
+| `Reaction` | `Reaction` | `Calm` / `Nervous` / `Pleased` — эмоция портрета |
+| `Priority` | `int` | Больше — выбирается раньше, если подходит несколько |
+
+### 4.4. `QuestionTypeDefinition` — тип вопроса (F3)
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `question_skills`, `question_situational`, `question_personal`, `question_salary`, `question_practical`, `question_reference_call` |
+| `NameKey` | `string` | `question.skills.name` |
+| `SlotCost` | `int` | 1 или 2 |
+| `RequiresPreviousJob` | `bool` | `true` у звонка на прошлую работу |
+| `NeutralAnswerKeys` | `List<string>` | Ответы, когда ни одна черта не дала своего |
+
+### 4.5. `VacancyDefinition` — должность (F1)
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `vacancy_sales` |
+| `NameKey` | `string` | `vacancy.sales.name` |
+| `Zone` | `WorkZone` | `Office` / `Warehouse` |
+| `Stage` | `int` | С какого этапа компании открывается (1–4) |
+| `BaseProductivity` | `float` | Базовая продуктивность должности |
+| `SalaryMin`, `SalaryMax` | `int` | Рыночная вилка (в монетах) |
+
+### 4.6. `EventDefinition` — событие (F5)
+| Поле | Тип | Смысл |
+|---|---|---|
+| `Id` | `string` | `event_zombie_lunch` |
+| `TitleKey`, `BodyKey` | `string` | `event.zombie_lunch.title`, `event.zombie_lunch.body` |
+| `Priority` | `EventPriority` | `Chain` / `NewHire` / `General` (порядок отбора) |
+| `Conditions` | `List<EventCondition>` | Все должны выполниться (только «И») |
+| `Effects` | `List<EventEffect>` | Применяются, если у события нет выбора |
+| `Choices` | `List<EventChoice>` | 0–3 варианта; если есть — `Effects` не используются |
+| `CooldownWeeks` | `int` | Через сколько недель может повториться |
+| `OncePerGame` | `bool` | Только один раз за игру |
+
+`EventCondition` — `[Serializable]`, одна структура на все виды условий, чтобы было удобно настраивать в Inspector:
+| Поле | Тип | Когда используется |
+|---|---|---|
+| `Type` | `ConditionType` | `HasEmployeeWithTrait`, `HasEmployeeInVacancy`, `NewHireHasTrait`, `FlagSet`, `FlagNotSet`, `MetricCompare`, `OfferTierWas`, `WeekAtLeast` |
+| `Trait` | `TraitDefinition` | для условий с чертой |
+| `Vacancy` | `VacancyDefinition` | для условий с должностью |
+| `Flag` | `string` | для флагов (`flag_lunch_ignored`) |
+| `Metric` | `MetricType` | `Cash`, `Morale`, `Reputation`, `BossTrust` |
+| `Comparison` | `Comparison` | `Less`, `LessOrEqual`, `Equal`, `GreaterOrEqual`, `Greater` |
+| `Value` | `int` | число для сравнения / номер недели |
+| `OfferTier` | `OfferTier` | для `OfferTierWas` |
+
+`EventEffect` — `[Serializable]`: `Type` (`ChangeMetric`, `SetFlag`, `ClearFlag`, `EmployeeQuits`), `Metric`, `Delta` (`int`), `Flag`.
+`EventChoice` — `[Serializable]`: `TextKey`, `Effects` (`List<EventEffect>`).
+
+### 4.7. `CandidateDefinition` — ручной «звёздный» кандидат (F1)
+Те же поля, что у `Candidate` в разделе 5, но заданы вручную, плюс `AppearsFromWeek` (`int`) и `ForVacancy` (`VacancyDefinition`).
+
+### 4.8. `BalanceConfig` — все числа баланса (один ассет)
+Лежит в `Data/Balance/BalanceConfig.asset`. **Перед правкой предупреди второго** — этот файл трогают все.
+
+| Поле | Тип | Стартовое значение |
+|---|---|---|
+| `QuestionSlotsPerCandidate` | `int` | 2 |
+| `CandidatesPerVacancyMin`, `Max` | `int` | 3, 5 |
+| `StartCash` | `int` | задаём на прототипе |
+| `WeeklyRent` | `int` | задаём на прототипе |
+| `StartMorale`, `StartReputation`, `StartBossTrust` | `int` | 50 |
+| `MoraleFactorAtZero`, `MoraleFactorAtHundred` | `float` | 0.5, 1.0 |
+| `OfferTierSalaryMultipliers` | `float[3]` | ниже минимума / около / выше ожиданий |
+| `RejectionReputationDelta` | `int[3]` | шаблон / молчание / обратная связь |
+| `DefeatNegativeMonths` | `int` | 2 |
+| `WeeksPerMonth` | `int` | 4 |
+
+---
+
+## 5. Модели игры (runtime) — обычные C#-классы в `Core`
+
+Модели **меняются во время игры** и потом попадут в сохранение. Правила:
+- Это **не** `MonoBehaviour` и **не** `ScriptableObject`, а обычные классы с `[Serializable]`.
+- На определения ссылаются **через `Id`** (`string`), не через ссылку на ассет. Ассет по `Id` находит `ContentDatabase` (появится в F1).
+- Менять состояние может только «владеющий» им сервис из `Core`: `InterviewService` меняет раунд, `OfferService` нанимает. Экраны только читают и вызывают методы.
+
+| Модель | Ключевые поля | Фича |
+|---|---|---|
+| `Candidate` | `Id`, `SpeciesId`, `NameKey`, `VacancyId`, `TraitIds` (`List<string>`), `Motivation` (`Money`/`Stability`/`Career`/`JustNeedJob`), `ExpectedSalary`, `MinSalary`, `Productivity` (`float`), `EmbellishedFields` (`List<ResumeField>`), `HasPreviousJob`, `IsStar` | F1 |
+| `ResumeField` (enum) | `Experience`, `Education`, `PreviousJobs`, `Salary` | F1 |
+| `InterviewRound` | `VacancyId`, `CandidateIds`, `SlotsTotal`, `SlotsLeft`, `Notes` (`List<NoteEntry>`) | F3 |
+| `NoteEntry` | `CandidateId`, `QuestionTypeId`, `TextKey`, `Reaction`, `PlayerMark` (`None`/`Plus`/`Minus`/`Question`) | F3 |
+| `Offer` | `CandidateId`, `Tier` (`BelowMin`/`AroundMin`/`AboveExpected`), `Salary` | F4 |
+| `Rejection` | `CandidateId`, `Kind` (`Template`/`Silence`/`Feedback`) | F4 |
+| `Employee` | `Id`, `CandidateSnapshot` (копия `Candidate`), `Salary`, `OfferTier`, `HiredWeek`, `Loyalty` (0–100) | F4 |
+| `CompanyState` | `Week`, `Stage`, `Cash`, `Morale`, `Reputation`, `BossTrust`, `SalesPlan`, `ShipmentPlan`, `Employees`, `Flags` (`HashSet<string>`), `EventCooldowns` (`Dictionary<string,int>`), `CauseLog`, `RandomState` | F6 |
+| `CauseRecord` | `Week`, `EventId`, `Links` (`List<CauseLink>`), `MetricDeltas` | F5 |
+| `CauseLink` | `Kind` (`Trait`/`Hire`/`Offer`/`Flag`/`Metric`/`Choice`), `RefId`, `TextKey` | F5 |
+
+### Единицы и диапазоны
+- **Деньги** — `int`, в «монетах», без дробей. Никаких `float` для денег.
+- **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `Mathf.Clamp`.
+- **Продуктивность и множители** — `float`.
+- **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
+
+---
+
+## 6. Идентификаторы (`Id`)
+
+- Формат: `<тип>_<имя>` в `lower_snake_case`, только латиница, цифры и `_`.
+  Типы: `species_`, `trait_`, `signals_`, `question_`, `vacancy_`, `event_`, `star_`, `flag_`.
+- Имя ассета = `Id`: `trait_conflict.asset`.
+- `Id` **уникален** внутри своего типа.
+- После слияния в `main` `Id` **не меняется никогда**: на него ссылаются сохранения и флаги. Нужно другое имя — меняем `NameKey`, а не `Id`.
+- Сгенерированным кандидатам и сотрудникам `Id` выдаёт `Core` (`cand_0001`, `emp_0001`), не `Guid`: так игра с одним seed повторяется полностью.
+
+---
+
+## 7. Локализация
+
+- Пакет **Unity Localization**, языки `ru` и `en`.
+- Таблицы строк: `UI` (кнопки и экраны), `Content` (виды, черты, вакансии, имена), `Answers` (ответы кандидатов), `Events` (события и выборы).
+- Формат ключа: `<область>.<id без префикса>.<поле>[.<номер>]`, `lower_snake_case`:
+  - `trait.conflict.name`
+  - `answer.conflict.personal.01`
+  - `event.zombie_lunch.choice.02`
+  - `ui.interview.ask_button`
+- Подстановки в тексте — именованные: `{name}`, `{species}`, `{lastCompany}`, `{vacancy}`, `{salary}`.
+- Пишем сначала по-русски, английский добавляем вторым проходом (решение Р-8). Пустой перевод перед релизом — ошибка.
+- Как связать строки с UI Toolkit, покажем в фиче F2; до этого в UXML никакого текста, кроме явных заглушек `TODO`.
+
+---
+
+## 8. Связь Core и экранов
+
+- `Core` сообщает об изменениях **C#-событиями** с именем в прошедшем времени: `event Action<Candidate> CandidateHired`, `event Action<int> WeekEnded`.
+- Экран подписывается в `OnEnable` и **обязательно** отписывается в `OnDisable`.
+- Экран вызывает только публичные методы сервисов `Core`. Правил игры в контроллерах экранов нет.
+- `UnityEvent` в `Core` не используем.
+
+---
+
+## 9. UI Toolkit
+
+| Правило | Пример |
+|---|---|
+| Экран = UXML + USS + контроллер с одинаковым именем | `InterviewScreen.uxml`, `InterviewScreen.uss`, `InterviewScreen.cs` |
+| На сцене один `UIDocument`; экраны показывает `ScreenRouter` | |
+| Имена элементов (`name`) — `kebab-case` | `name="ask-button"` |
+| Элементы ищем **один раз** в методе `Bind()` и только по константам | `private const string AskButton = "ask-button";` → `_root.Q<Button>(AskButton)` |
+| Классы USS — `kebab-case`, вложенные части через `__` | `.resume-card`, `.resume-card__title` |
+| Цвета, шрифты и размеры — только через переменные из `Styles/Variables.uss` | `color: var(--color-ink);` |
+| Никаких inline-стилей в UXML (`style="..."`) | Всё в USS |
+| У каждого экрана один владелец — автор фичи | Чужой UXML правим только после разговора |
+
+---
+
+## 10. Сохранения (с альфы)
+
+- Сохраняем `SaveData` — отдельные `[Serializable]` классы-«снимки» с публичными полями (`SaveVersion`, `CompanyState`, `Seed`, `RandomState`).
+- В сохранении только `Id` и числа, никаких ссылок на ассеты.
+- Поле `SaveVersion` (`int`) увеличиваем при каждом изменении формата.
+- Файл — в `Application.persistentDataPath`. JsonUtility или Newtonsoft — решим перед альфой.
+
+---
+
+## 11. Отладка
+
+- Все отладочные настройки — в одном ассете `DebugSettings` (`Data/Balance/DebugSettings.asset`): показать скрытые черты, промотать неделю, зафиксировать seed.
+- Код отладки — под `#if UNITY_EDITOR || DEVELOPMENT_BUILD`. В релизной сборке его нет.
+
+---
+
+## 12. Тесты
+
+- Любая публичная логика в `Core` — с тестом в `Tests/EditMode/`.
+- Имя теста: `Метод_Условие_Ожидание` → `Range_WhenMaxNotGreaterThanMin_Throws`.
+- В тестах всегда фиксированный seed. Тест, который то проходит, то падает, — ошибка в тесте или в коде.
+- Перед каждым PR: **Test Runner → EditMode → Run All**, всё зелёное.
+
+---
+
+## 13. Git и ревью
+
+- Ветки: у каждого постоянная `dev/<имя>` (Р-14). Каждый день перед работой — `git merge main` в свою ветку.
+- В `main` — только через Pull Request с одобрением второго разработчика. Прямой push в `main` закрыт.
+- Сообщения коммитов на английском, в стиле Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
+- `ProjectSettings/` и `Packages/` меняем **отдельным PR** и заранее предупреждаем второго.
+- Сцену `Game` и `Bootstrap` правит только владелец F0b; остальные просят его.
+
+### Чек-лист PR (автор проверяет сам, ревьюер — ещё раз)
+- [ ] Проект открывается, в Console нет красных ошибок
+- [ ] Все тесты EditMode зелёные
+- [ ] У каждого нового файла и папки есть `.meta`
+- [ ] Нет лишних файлов (`ProjectSettings/`, `Packages/` — только если PR про них)
+- [ ] Код соответствует этому документу (имена, папки, сборки, никаких «магических чисел»)
+- [ ] Новые тексты — ключами в таблицах локализации, есть русский вариант
+- [ ] Если поменялась модель данных — обновлён `Docs/data-model.md` и версия в шапке
