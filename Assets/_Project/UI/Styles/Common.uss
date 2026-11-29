@@ -1,0 +1,30 @@
+:root {
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    background-color: var(--color-bg);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Nunito-Regular-SDF.asset?fileID=11400000&guid=8acbdc9d1878efb4eb383dd8a337910b&type=2#Nunito-Regular-SDF");
+}
+
+.screen {
+    flex-grow: 1;
+    padding: var(--space-4);
+}
+
+.screen__title {
+    font-size: var(--font-size-title);
+    margin-bottom: var(--space-3);
+}
+
+.button {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border-radius: var(--radius-button);
+    padding: var(--space-2) var(--space-3);
+    border-width: 0;
+}
+
+.button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+

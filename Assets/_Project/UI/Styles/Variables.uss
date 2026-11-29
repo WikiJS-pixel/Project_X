@@ -1,0 +1,29 @@
+/* Переменные темы. Цвета, размеры и отступы берём только отсюда. */
+:root {
+    /* Цвета */
+    --color-bg: rgb(244, 236, 220);
+    --color-surface: rgb(255, 252, 245);
+    --color-ink: rgb(43, 38, 52);
+    --color-ink-muted: rgb(120, 112, 130);
+    --color-accent: rgb(124, 77, 189);
+    --color-accent-hover: rgb(148, 102, 214);
+    --color-good: rgb(76, 160, 100);
+    --color-bad: rgb(200, 70, 70);
+    --color-border: rgb(206, 194, 170);
+
+    /* Размеры шрифта */
+    --font-size-title: 48px;
+    --font-size-heading: 32px;
+    --font-size-body: 24px;
+    --font-size-small: 18px;
+
+    /* Отступы */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+
+    /* Скругления */
+    --radius-card: 12px;
+    --radius-button: 8px;
+}
