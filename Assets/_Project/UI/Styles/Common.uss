@@ -27,4 +27,17 @@
     background-color: var(--color-accent-hover);
 }
 
+/* Контейнер экрана внутри UIDocument */
+.screen-host {
+    flex-grow: 1;
+}
+
+.screen-host--hidden {
+    display: none;
+}
+
+/* Контейнер экранов в GameRoot.uxml */
+.game-root {
+    flex-grow: 1;
+}
 
