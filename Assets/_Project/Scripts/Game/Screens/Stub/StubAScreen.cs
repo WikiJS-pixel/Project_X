@@ -18,6 +18,7 @@ namespace MonstrInvest.Game
         protected override void OnBind()
         {
             _nextButton = Root.Q<Button>(NextButtonName);
+            UiText.Bind(_nextButton, "ui.menu.new_game");
         }
 
         protected override void OnShown()

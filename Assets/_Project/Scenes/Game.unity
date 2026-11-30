@@ -407,6 +407,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1181816323}
   - component: {fileID: 1181816324}
+  - component: {fileID: 1181816325}
   m_Layer: 0
   m_Name: Bootstrap
   m_TagString: Untagged
@@ -442,6 +443,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MonstrInvest.Game::MonstrInvest.Game.Bootstrap
   _router: {fileID: 1178587329}
+  _settingsApplier: {fileID: 1181816325}
+--- !u!114 &1181816325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181816322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ae7d29d2ea66c94b9582f5d7f2789fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MonstrInvest.Game::MonstrInvest.Game.SettingsApplier
 --- !u!1 &1413825845
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,28 @@
+.settings__row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.settings__label {
+    width: 280px;
+}
+
+.settings__option {
+    margin-right: var(--space-2);
+}
+
+/* Выбранный вариант (язык): рамка поверх обычной кнопки */
+.settings__option--selected {
+    border-width: 3px;
+    border-color: var(--color-ink);
+}
+
+.settings__control {
+    width: 360px;
+}
+
+.settings__back {
+    align-self: flex-start;
+    margin-top: var(--space-3);
+}

@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/_Project/UI/Screens/Settings/SettingsScreen.uss" />
+    <ui:VisualElement name="Root" class="screen settings">
+        <ui:Label name="TitleLabel" class="screen__title" />
+
+        <ui:VisualElement class="settings__row">
+            <ui:Label name="LanguageLabel" class="settings__label" />
+            <ui:Button name="LanguageRuButton" class="button settings__option" />
+            <ui:Button name="LanguageEnButton" class="button settings__option" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="settings__row">
+            <ui:Label name="VolumeLabel" class="settings__label" />
+            <ui:Slider name="VolumeSlider" class="settings__control" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="settings__row">
+            <ui:Label name="FullscreenLabel" class="settings__label" />
+            <ui:Toggle name="FullscreenToggle" />
+        </ui:VisualElement>
+
+        <ui:Button name="BackButton" class="button settings__back" />
+    </ui:VisualElement>
+</ui:UXML>

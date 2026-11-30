@@ -1,0 +1,12 @@
+.main-menu {
+    align-items: center;
+    justify-content: center;
+}
+
+.main-menu__buttons {
+    width: 480px;
+}
+
+.main-menu__buttons .button {
+    margin-bottom: var(--space-2);
+}

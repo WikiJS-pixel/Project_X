@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: b0cd781ce30e37442a5875eb266d1324
+  m_Entries:
+  - m_Id: 1166032232448
+    m_Key: ui.menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1552717701120
+    m_Key: ui.menu.new_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1639996973056
+    m_Key: ui.menu.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1743378178048
+    m_Key: ui.menu.exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1749321506816
+    m_Key: ui.settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1753952018432
+    m_Key: ui.settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1756565069824
+    m_Key: ui.settings.language_ru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1759522054144
+    m_Key: ui.settings.language_en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1762873303040
+    m_Key: ui.settings.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2008500133888
+    m_Key: ui.settings.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2031048712192
+    m_Key: ui.settings.back
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8539576547384492455
+  references:
+    version: 2
+    RefIds:
+    - rid: 8539576547384492455
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796036284903
