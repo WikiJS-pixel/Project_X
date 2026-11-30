@@ -1,4 +1,5 @@
 using UnityEngine;
+using MonstrInvest.Core;
 
 namespace MonstrInvest.Game
 {
@@ -9,13 +10,17 @@ namespace MonstrInvest.Game
     public sealed class Bootstrap : MonoBehaviour
     {
         [SerializeField] private ScreenRouter _router;
+        [SerializeField] private SettingsApplier _settingsApplier;
 
         // Start, а не Awake: к этому моменту у всех экранов и роутера уже выполнился Awake.
         private void Start()
         {
+            SettingsService settings = SettingsFactory.Create();
+            _settingsApplier.Initialize(settings);
+
             // Временно: первый экран-заглушка. Роутер запомнит выбор и покажет экран,
-            // когда PanelRenderer загрузит разметку. Позже здесь появятся создание сервисов Core,
-            // GameFlow и показ настоящего первого экрана.
+            // когда PanelRenderer загрузит разметку. Позже здесь появятся создание остальных
+            // сервисов Core, GameFlow и показ настоящего первого экрана.
             _router.Show<StubAScreen>();
         }
     }

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/_Project/UI/Screens/MainMenu/MainMenuScreen.uss" />
+    <ui:VisualElement name="Root" class="screen main-menu">
+        <ui:Label name="TitleLabel" class="screen__title" />
+        <ui:VisualElement class="main-menu__buttons">
+            <ui:Button name="NewGameButton" class="button" />
+            <ui:Button name="SettingsButton" class="button" />
+            <ui:Button name="ExitButton" class="button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

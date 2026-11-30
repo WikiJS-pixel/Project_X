@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -73,6 +74,21 @@ namespace MonstrInvest.Game
             {
                 OnHidden();
             }
+        }
+
+        /// <summary>
+        /// Находит элемент разметки по имени. Если его нет, сразу говорит об этом понятной ошибкой.
+        /// </summary>
+        protected T Require<T>(string elementName) where T : VisualElement
+        {
+            T element = _root.Q<T>(elementName);
+
+            if (element == null)
+            {
+                throw new InvalidOperationException($"В разметке {GetType().Name} нет элемента {typeof(T).Name} с именем {elementName}.");
+            }
+
+            return element;
         }
 
         /// <summary>Найти элементы разметки по константам имён.</summary>
