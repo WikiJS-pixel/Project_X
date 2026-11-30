@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Root" class="screen">
+        <ui:Label name="TitleLabel" class="screen__title" text="TODO Экран-заглушка A: Привет, Мракстон! Ёё «»—…" />
+        <ui:Button name="NextButton" class="button" text="TODO Перейти на экран B" />
+    </ui:VisualElement>
+</ui:UXML>

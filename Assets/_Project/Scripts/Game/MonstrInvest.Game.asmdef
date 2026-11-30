@@ -3,7 +3,9 @@
     "rootNamespace": "MonstrInvest.Game",
     "references": [
         "MonstrInvest.Core",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Localization",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
