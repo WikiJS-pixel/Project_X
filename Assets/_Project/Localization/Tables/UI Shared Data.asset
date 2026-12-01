@@ -59,6 +59,54 @@ MonoBehaviour:
     m_Key: ui.settings.back
     m_Metadata:
       m_Items: []
+  - m_Id: 332765047283712
+    m_Key: question.skills.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332785704230912
+    m_Key: question.situational.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332789932089344
+    m_Key: question.personal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332793019097088
+    m_Key: question.salary.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332813852205056
+    m_Key: question.practical.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332818688237568
+    m_Key: question.reference_call.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338209455202304
+    m_Key: ui.interview.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338211841761280
+    m_Key: ui.interview.candidates_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338213418819584
+    m_Key: ui.interview.slots_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338214928769024
+    m_Key: ui.interview.ask_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338216136728576
+    m_Key: ui.interview.notebook_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338218011582464
+    m_Key: ui.interview.notebook_empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

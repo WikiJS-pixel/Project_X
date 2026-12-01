@@ -62,6 +62,54 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
+  - m_Id: 332765047283712
+    m_Localized: Skills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332785704230912
+    m_Localized: Situational
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332789932089344
+    m_Localized: Personal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332793019097088
+    m_Localized: Salary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332813852205056
+    m_Localized: Practical test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332818688237568
+    m_Localized: Reference call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338209455202304
+    m_Localized: Interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338211841761280
+    m_Localized: Candidates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338213418819584
+    m_Localized: 'Questions left:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338214928769024
+    m_Localized: Ask a question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338216136728576
+    m_Localized: Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338218011582464
+    m_Localized: No notes yet
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
