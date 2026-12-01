@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28375d824694f6342a388c5496478bf0, type: 3}
+  m_Name: species_zombie
+  m_EditorClassIdentifier: MonstrInvest.Core::MonstrInvest.Core.SpeciesDefinition
+  _id: species_zombie
+  _nameKey: species.zombie.name
+  _typicalTraits:
+  - _trait: {fileID: 11400000, guid: e348949e165c2774c9e2f9c86db05706, type: 2}
+    _weight: 3
+  - _trait: {fileID: 11400000, guid: 176e1f61aade1974989cbe1e1b2905a9, type: 2}
+    _weight: 2
+  - _trait: {fileID: 11400000, guid: 7b63e331da6c1f943a8b1ae6ea108d2e, type: 2}
+    _weight: 1
+  _firstNameKeys:
+  - name.zombie.01
+  - name.zombie.02
+  - name.zombie.03
+  _placeholderColor: {r: 0.033782445, g: 0.4037736, b: 0, a: 1}

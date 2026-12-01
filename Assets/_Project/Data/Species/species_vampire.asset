@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28375d824694f6342a388c5496478bf0, type: 3}
+  m_Name: species_vampire
+  m_EditorClassIdentifier: MonstrInvest.Core::MonstrInvest.Core.SpeciesDefinition
+  _id: species_vampire
+  _nameKey: species.vampire.name
+  _typicalTraits:
+  - _trait: {fileID: 11400000, guid: 0f7b65d9d3dc1704db64cf46cf960ac3, type: 2}
+    _weight: 3
+  - _trait: {fileID: 11400000, guid: 04bc91ad210e4fa48943b42191ae3a34, type: 2}
+    _weight: 2
+  - _trait: {fileID: 11400000, guid: e348949e165c2774c9e2f9c86db05706, type: 2}
+    _weight: 1
+  _firstNameKeys:
+  - name.vampire.01
+  - name.vampire.02
+  - name.vampire.03
+  _placeholderColor: {r: 0.6150943, g: 0, b: 0, a: 1}
