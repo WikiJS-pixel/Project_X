@@ -1,0 +1,170 @@
+.interview {
+    flex-direction: row;
+}
+
+.interview__column {
+    margin-right: var(--space-3);
+}
+
+.interview__column--candidates {
+    width: 240px;
+}
+
+.interview__column--main {
+    flex-grow: 1;
+}
+
+.interview__column--notebook {
+    width: 520px;
+    margin-right: 0;
+}
+
+.interview__heading {
+    font-size: var(--font-size-heading);
+    margin-bottom: var(--space-2);
+}
+
+/* Шапка: заголовок и счётчик слотов */
+.interview__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.interview__title {
+    font-size: var(--font-size-title);
+}
+
+.interview__slots {
+    flex-direction: row;
+    align-items: center;
+}
+
+.interview__slots-value {
+    margin-left: var(--space-1);
+    font-size: var(--font-size-heading);
+}
+
+/* Вкладки кандидатов */
+.interview__tab {
+    margin-bottom: var(--space-1);
+}
+
+.interview__tab--selected {
+    border-width: 3px;
+    border-color: var(--color-ink);
+}
+
+/* Портрет и резюме */
+.interview__card-row {
+    flex-direction: row;
+    margin-bottom: var(--space-3);
+}
+
+.interview__portrait {
+    width: 200px;
+    height: 200px;
+    margin-right: var(--space-3);
+    border-width: 4px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.interview__portrait--calm {
+    border-color: var(--color-border);
+}
+
+.interview__portrait--nervous {
+    border-color: var(--color-bad);
+}
+
+.interview__portrait--pleased {
+    border-color: var(--color-good);
+}
+
+.interview__resume {
+    flex-grow: 1;
+    min-height: 200px;
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+/* Последний ответ */
+.interview__answer {
+    min-height: 96px;
+    margin-bottom: var(--space-3);
+    padding: var(--space-2);
+    white-space: normal;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.interview__answer--empty {
+    visibility: hidden;
+}
+
+/* Кнопки типов вопросов */
+.interview__questions {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.interview__question {
+    flex-direction: row;
+    align-items: center;
+    margin-right: var(--space-1);
+    margin-bottom: var(--space-1);
+}
+
+.interview__question:disabled {
+    opacity: 0.4;
+}
+
+.interview__question-cost {
+    margin-left: var(--space-1);
+}
+
+/* Блокнот */
+.interview__empty {
+    color: var(--color-ink-muted);
+}
+
+.interview__hidden {
+    display: none;
+}
+
+.interview__note {
+    margin-bottom: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.interview__note-question {
+    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
+}
+
+.interview__note-answer {
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-1);
+    white-space: normal;
+}
+
+.interview__note-marks {
+    flex-direction: row;
+}
+
+.interview__mark {
+    width: 56px;
+    margin-right: var(--space-1);
+    padding: var(--space-1);
+}
+
+.interview__mark--selected {
+    border-width: 3px;
+    border-color: var(--color-ink);
+}

@@ -1,10 +1,18 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.0 · 28.11.2026**
+> **Версия 1.1 · 30.11.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.1
+- Unity 6.6: вместо устаревшего `UIDocument` — `PanelRenderer`; корневая разметка `UI/GameRoot.uxml` (разделы 3, 9).
+- Жизненный цикл экранов: `ScreenBase`, `OnBind` / `OnShown` / `OnHidden` (разделы 8, 9).
+- Привязка строк через `UiText.Bind` (раздел 7).
+- Динамический Font Asset (раздел 9).
+- Настройки приложения: `Core/Settings`, `Game/Settings`, `settings.json` (разделы 3, 5, новый 10.1).
+- Язык по умолчанию — решение Р-16 (раздел 7).
 
 ---
 
@@ -69,21 +77,24 @@ Assets/
         Calendar/             F6: недели, месяц, этапы
         Company/              CompanyState и метрики
         Balance/              BalanceConfig
+        Settings/             F2: GameSettings, SettingsService, ISettingsStorage
       Game/                   ← MonstrInvest.Game.asmdef
         Bootstrap/            сборщик сцены
         Flow/                 GameFlow — какой экран сейчас
-        Screens/<Фича>/       контроллеры экранов
-        Components/           контроллеры повторяющихся UI-элементов
+        Screens/<Фича>/       контроллеры экранов (наследники ScreenBase)
+        Components/           ScreenBase, ScreenRouter, UiText и контроллеры повторяющихся UI-элементов
+        Settings/             F2: хранилище настроек (файл) и их применение (язык, окно)
         Audio/                F9
         Debug/                F7
       Editor/                 ← MonstrInvest.Editor.asmdef (инструменты редактора)
     UI/
+      GameRoot.uxml           корневая разметка, её показывает PanelRenderer
       PanelSettings.asset
       Theme/                  тема .tss
       Styles/                 Variables.uss, Common.uss
       Screens/<Фича>/         <Фича>Screen.uxml + .uss
       Components/             ResumeCard.uxml + .uss и т.п.
-      Fonts/                  Font Asset с кириллицей
+      Fonts/                  исходный .ttf + динамический Font Asset с кириллицей
     Data/                     ← ассеты ScriptableObject (контент)
       Species/
       Traits/
@@ -242,7 +253,7 @@ Assets/
 
 ### Единицы и диапазоны
 - **Деньги** — `int`, в «монетах», без дробей. Никаких `float` для денег.
-- **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `Mathf.Clamp`.
+- **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `Mathf.Clamp`. Это правило — для **игровых метрик**. Настройки приложения живут по своим правилам (раздел 10.1): например, громкость — `float` от 0 до 1.
 - **Продуктивность и множители** — `float`.
 - **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
 
@@ -270,14 +281,18 @@ Assets/
   - `ui.interview.ask_button`
 - Подстановки в тексте — именованные: `{name}`, `{species}`, `{lastCompany}`, `{vacancy}`, `{salary}`.
 - Пишем сначала по-русски, английский добавляем вторым проходом (решение Р-8). Пустой перевод перед релизом — ошибка.
-- Как связать строки с UI Toolkit, покажем в фиче F2; до этого в UXML никакого текста, кроме явных заглушек `TODO`.
+- **В UXML текста нет вообще.** Строки привязываются к элементам в коде: `UiText.Bind(element, key)` в методе `OnBind()` экрана. Ключ — константа в контроллере экрана: `private const string TitleKey = "ui.settings.title";`.
+- `UiText` (`Game/Components/`) при смене языка сам обновляет все привязанные строки. Привязки экрана снимаются в `OnHidden()`.
+- **Язык по умолчанию (Р-16):** язык системы, если это `ru` или `en`, иначе `en`. Выбранный язык хранится в `settings.json` (раздел 10.1).
+- `PlayerPrefs` и стандартный Locale Selector из Unity Localization **не используем**: язык выбирает только `SettingsService`.
 
 ---
 
 ## 8. Связь Core и экранов
 
 - `Core` сообщает об изменениях **C#-событиями** с именем в прошедшем времени: `event Action<Candidate> CandidateHired`, `event Action<int> WeekEnded`.
-- Экран подписывается в `OnEnable` и **обязательно** отписывается в `OnDisable`.
+- **Экраны** (наследники `ScreenBase`) подписываются на события в `OnShown()` и **обязательно** отписываются в `OnHidden()`. `OnEnable` / `OnDisable` у экранов занимает `ScreenBase`, наследники их не переопределяют (почему — раздел 9).
+- **Остальные `MonoBehaviour`** (не экраны) подписываются в `OnEnable` и отписываются в `OnDisable`.
 - Экран вызывает только публичные методы сервисов `Core`. Правил игры в контроллерах экранов нет.
 - `UnityEvent` в `Core` не используем.
 
@@ -288,13 +303,26 @@ Assets/
 | Правило | Пример |
 |---|---|
 | Экран = UXML + USS + контроллер с одинаковым именем | `InterviewScreen.uxml`, `InterviewScreen.uss`, `InterviewScreen.cs` |
-| На сцене один `UIDocument`; экраны показывает `ScreenRouter` | |
+| На сцене один `PanelRenderer` с `UI/GameRoot.uxml`; экраны показывает `ScreenRouter`. `UIDocument` в Unity 6.6 устарел — не используем | |
+| Контроллер экрана наследует `ScreenBase` (`Game/Components/`) | `public sealed class SettingsScreen : ScreenBase` |
 | Имена элементов (`name`) — `kebab-case` | `name="ask-button"` |
 | Элементы ищем **один раз** в методе `Bind()` и только по константам | `private const string AskButton = "ask-button";` → `_root.Q<Button>(AskButton)` |
 | Классы USS — `kebab-case`, вложенные части через `__` | `.resume-card`, `.resume-card__title` |
 | Цвета, шрифты и размеры — только через переменные из `Styles/Variables.uss` | `color: var(--color-ink);` |
 | Никаких inline-стилей в UXML (`style="..."`) | Всё в USS |
 | У каждого экрана один владелец — автор фичи | Чужой UXML правим только после разговора |
+| Шрифт — только **динамический** Font Asset | Статические Font Asset в 6.6 не поддерживаются новым генератором текста |
+| Исходный файл шрифта (`UI/Fonts/*.ttf`) не удаляем | Динамический Font Asset без него в сборке не работает; источник шрифта записан в `Docs/CREDITS.md` |
+
+### Жизненный цикл экрана
+| Метод `ScreenBase` | Когда вызывается | Что делать в наследнике |
+|---|---|---|
+| `OnBind()` | Разметка экрана загружена, элементы можно искать | Найти элементы через `Q<>()` по константам, привязать строки `UiText.Bind`, подписать кнопки |
+| `OnShown()` | Экран стал видимым | Подписаться на события `Core`, обновить данные на экране |
+| `OnHidden()` | Экран скрыли | Отписаться от событий `Core`, снять привязки `UiText` |
+
+- `ScreenBase` сам занимает `OnEnable` / `OnDisable`: Unity может вызвать `OnDisable` раньше, чем экран привязан к разметке, и без защиты в базовом классе будет `NullReferenceException`.
+- Перезагрузку UI (`PanelRenderer.RegisterUIReloadCallback`) слушает **только** `ScreenRouter`. После перезагрузки он заново вызывает `OnBind()` у экранов. Сами экраны на `PanelRenderer` не подписываются.
 
 ---
 
@@ -304,6 +332,23 @@ Assets/
 - В сохранении только `Id` и числа, никаких ссылок на ассеты.
 - Поле `SaveVersion` (`int`) увеличиваем при каждом изменении формата.
 - Файл — в `Application.persistentDataPath`. JsonUtility или Newtonsoft — решим перед альфой.
+
+## 10.1. Настройки приложения (F2)
+
+- Файл `settings.json` в `Application.persistentDataPath`, **отдельно** от сохранений игры: новая игра не сбрасывает настройки.
+- `GameSettings` (`Core/Settings/`) — `[Serializable]`-снимок с публичными полями, как DTO сохранений:
+
+| Поле | Тип | Значения |
+|---|---|---|
+| `Version` | `int` | Растёт при каждом изменении формата |
+| `Language` | `string` | `"ru"` или `"en"` |
+| `MasterVolume` | `float` | от 0 до 1 |
+| `Fullscreen` | `bool` | |
+
+- `SettingsService` (`Core/Settings/`) — **единственный** способ менять настройки. После изменения сообщает событие `SettingsChanged`.
+- `ISettingsStorage` (`Core/Settings/`) — интерфейс чтения и записи. Реализация с файлом — в `Game/Settings/`. Так `Core` не зависит от файловой системы, а в тестах подставляется хранилище в памяти.
+- Применение настроек (язык, режим окна, громкость) — в `Game/Settings/`, по событию `SettingsChanged`.
+- Файла нет или он повреждён → берём значения по умолчанию (язык — по Р-16) и сохраняем новый файл.
 
 ---
 
@@ -329,7 +374,7 @@ Assets/
 - В `main` — только через Pull Request с одобрением второго разработчика. Прямой push в `main` закрыт.
 - Сообщения коммитов на английском, в стиле Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - `ProjectSettings/` и `Packages/` меняем **отдельным PR** и заранее предупреждаем второго.
-- Сцену `Game` и `Bootstrap` правит только владелец F0b; остальные просят его.
+- Сцену `Game`, `Bootstrap`, `GameRoot.uxml`, `ScreenBase` и `ScreenRouter` правит только владелец F0b; остальные просят его.
 
 ### Чек-лист PR (автор проверяет сам, ревьюер — ещё раз)
 - [ ] Проект открывается, в Console нет красных ошибок

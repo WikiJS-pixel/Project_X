@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Answers Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Answers
+  m_TableCollectionNameGuidString: 267f8a3330247954db8ab099c73f2110
+  m_Entries:
+  - m_Id: 122661363712
+    m_Key: answer.neutral.skills.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125412827136
+    m_Key: answer.neutral.situational.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127962963968
+    m_Key: answer.neutral.personal.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136783585280
+    m_Key: answer.neutral.salary.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 139807678464
+    m_Key: answer.neutral.practical.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143326699520
+    m_Key: answer.neutral.reference_call.01
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1065505963345707019
+  references:
+    version: 2
+    RefIds:
+    - rid: 1065505963345707019
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796117050702

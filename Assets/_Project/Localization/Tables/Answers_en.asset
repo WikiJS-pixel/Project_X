@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Answers_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 267f8a3330247954db8ab099c73f2110, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 122661363712
+    m_Localized: I have the usual experience. I did the job and almost nobody complained.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125412827136
+    m_Localized: Well, I usually go with the flow. We'll figure something out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127962963968
+    m_Localized: "What can I say\u2026 Just an ordinary monster. I live, I work, I rest on weekends."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136783585280
+    m_Localized: 'I''d like it fair: pay what the work is worth.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 139807678464
+    m_Localized: Task done. Not perfect, but on time and with no fire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143326699520
+    m_Localized: "They answered briefly: \u201CHe worked, no complaints.\u201D Nothing more."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

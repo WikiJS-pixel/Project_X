@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/_Project/UI/Screens/Interview/InterviewScreen.uss" />
+    <ui:VisualElement name="Root" class="screen interview">
+
+        <ui:VisualElement class="interview__column interview__column--candidates">
+            <ui:Label name="CandidatesTitleLabel" class="interview__heading" />
+            <ui:VisualElement name="CandidateTabs" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="interview__column interview__column--main">
+            <ui:VisualElement class="interview__header">
+                <ui:Label name="TitleLabel" class="interview__title" />
+                <ui:VisualElement class="interview__slots">
+                    <ui:Label name="SlotsCaptionLabel" />
+                    <ui:Label name="SlotsValueLabel" class="interview__slots-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="interview__card-row">
+                <ui:VisualElement name="Portrait" class="interview__portrait" />
+                <!-- Сюда встанет компонент «Резюме» (F1) -->
+                <ui:VisualElement name="ResumeHost" class="interview__resume" />
+            </ui:VisualElement>
+
+            <ui:Label name="AnswerLabel" class="interview__answer interview__answer--empty" />
+
+            <ui:Label name="AskTitleLabel" class="interview__heading" />
+            <ui:VisualElement name="QuestionButtons" class="interview__questions" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="interview__column interview__column--notebook">
+            <ui:Label name="NotebookTitleLabel" class="interview__heading" />
+            <ui:Label name="NotebookEmptyLabel" class="interview__empty" />
+            <ui:ScrollView name="NotebookList" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
