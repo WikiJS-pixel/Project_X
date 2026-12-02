@@ -62,14 +62,19 @@ namespace MonstrInvest.Game
 
         private InterviewService _interview;
         private IReadOnlyList<QuestionTypeDefinition> _questionTypes;
-        private IReadOnlyList<StubCandidate> _candidates;
+        private IReadOnlyList<IInterviewCandidate> _candidates;
         private string _selectedCandidateId;
 
+        private Label _titleLabel;
+        private Label _candidatesTitleLabel;
         private VisualElement _candidateTabs;
+        private Label _slotsCaptionLabel;
         private Label _slotsValueLabel;
         private VisualElement _portrait;
         private Label _answerLabel;
+        private Label _askTitleLabel;
         private VisualElement _questionButtonsContainer;
+        private Label _notebookTitleLabel;
         private Label _notebookEmptyLabel;
         private ScrollView _notebookList;
 
@@ -77,11 +82,11 @@ namespace MonstrInvest.Game
         public void Initialize(
             InterviewService interview,
             IReadOnlyList<QuestionTypeDefinition> questionTypes,
-            IReadOnlyList<StubCandidate> candidates)
+            IReadOnlyList<IInterviewCandidate> candidates)
         {
-            _interview = interview;
-            _questionTypes = questionTypes;
-            _candidates = candidates;
+            _interview = interview ?? throw new ArgumentNullException(nameof(interview));
+            _questionTypes = questionTypes ?? throw new ArgumentNullException(nameof(questionTypes));
+            _candidates = candidates ?? throw new ArgumentNullException(nameof(candidates));
 
             _questionTypesById.Clear();
 
@@ -93,14 +98,12 @@ namespace MonstrInvest.Game
 
         protected override void OnBind()
         {
-            UiText.Bind(Require<Label>(TitleLabelName), TitleKey);
-            UiText.Bind(Require<Label>(CandidatesTitleLabelName), CandidatesTitleKey);
-            UiText.Bind(Require<Label>(SlotsCaptionLabelName), SlotsCaptionKey);
-            UiText.Bind(Require<Label>(AskTitleLabelName), AskTitleKey);
-            UiText.Bind(Require<Label>(NotebookTitleLabelName), NotebookTitleKey);
-
+            _titleLabel = Require<Label>(TitleLabelName);
+            _candidatesTitleLabel = Require<Label>(CandidatesTitleLabelName);
+            _slotsCaptionLabel = Require<Label>(SlotsCaptionLabelName);
+            _askTitleLabel = Require<Label>(AskTitleLabelName);
+            _notebookTitleLabel = Require<Label>(NotebookTitleLabelName);
             _notebookEmptyLabel = Require<Label>(NotebookEmptyLabelName);
-            UiText.Bind(_notebookEmptyLabel, NotebookEmptyKey);
 
             _candidateTabs = Require<VisualElement>(CandidateTabsName);
             _slotsValueLabel = Require<Label>(SlotsValueLabelName);
@@ -117,9 +120,11 @@ namespace MonstrInvest.Game
                 throw new InvalidOperationException("InterviewScreen показан до Initialize: Bootstrap должен передать раунд и данные.");
             }
 
+            BindStaticTexts();
             BuildTabs();
             BuildQuestionButtons();
 
+            _interview.RoundStarted += OnRoundStarted;
             _interview.QuestionAsked += OnQuestionAsked;
             _interview.MarkChanged += OnMarkChanged;
 
@@ -133,16 +138,47 @@ namespace MonstrInvest.Game
         {
             if (_interview != null)
             {
+                _interview.RoundStarted -= OnRoundStarted;
                 _interview.QuestionAsked -= OnQuestionAsked;
                 _interview.MarkChanged -= OnMarkChanged;
             }
 
-            // Вместе с элементами уходят и обработчики кликов, которые мы вешали при создании.
+            _tabs.Clear();
+            _questionButtons.Clear();
+
+            // В Unity 6.6 при выгрузке сцены PanelRenderer освобождает элементы раньше OnDisable:
+            // если panel == null, дерево уже разобрано и трогать элементы нельзя.
+            if (_candidateTabs == null || _candidateTabs.panel == null)
+            {
+                return;
+            }
+
+            UnbindStaticTexts();
+            UiText.Unbind(_answerLabel);
+
             _candidateTabs.Clear();
             _questionButtonsContainer.Clear();
             _notebookList.Clear();
-            _tabs.Clear();
-            _questionButtons.Clear();
+        }
+
+        private void BindStaticTexts()
+        {
+            UiText.Bind(_titleLabel, TitleKey);
+            UiText.Bind(_candidatesTitleLabel, CandidatesTitleKey);
+            UiText.Bind(_slotsCaptionLabel, SlotsCaptionKey);
+            UiText.Bind(_askTitleLabel, AskTitleKey);
+            UiText.Bind(_notebookTitleLabel, NotebookTitleKey);
+            UiText.Bind(_notebookEmptyLabel, NotebookEmptyKey);
+        }
+
+        private void UnbindStaticTexts()
+        {
+            UiText.Unbind(_titleLabel);
+            UiText.Unbind(_candidatesTitleLabel);
+            UiText.Unbind(_slotsCaptionLabel);
+            UiText.Unbind(_askTitleLabel);
+            UiText.Unbind(_notebookTitleLabel);
+            UiText.Unbind(_notebookEmptyLabel);
         }
 
         private void BuildTabs()
@@ -150,14 +186,22 @@ namespace MonstrInvest.Game
             _candidateTabs.Clear();
             _tabs.Clear();
 
-            foreach (StubCandidate candidate in _candidates)
+            foreach (IInterviewCandidate candidate in _candidates)
             {
                 string candidateId = candidate.Id;
-
-                // TODO(F1): показывать имя кандидата (Candidate.NameKey), пока это временный Id.
-                var tab = new Button { text = candidateId };
+                var tab = new Button();
                 tab.AddToClassList(ButtonClass);
                 tab.AddToClassList(TabClass);
+
+                if (!string.IsNullOrWhiteSpace(candidate.NameKey))
+                {
+                    UiText.Bind(tab, UiText.ContentTable, candidate.NameKey);
+                }
+                else
+                {
+                    tab.text = candidateId;
+                }
+
                 tab.clicked += () => SelectCandidate(candidateId);
 
                 _candidateTabs.Add(tab);
@@ -223,7 +267,7 @@ namespace MonstrInvest.Game
         // Кнопку блокирует InterviewService (CheckAsk): экран правил не знает.
         private void RefreshQuestionButtons()
         {
-            StubCandidate candidate = FindCandidate(_selectedCandidateId);
+            IInterviewCandidate candidate = FindCandidate(_selectedCandidateId);
 
             foreach (KeyValuePair<QuestionTypeDefinition, Button> pair in _questionButtons)
             {
@@ -235,8 +279,10 @@ namespace MonstrInvest.Game
         // Портрет и поле ответа показывают последнюю запись выбранного кандидата.
         private void RefreshDialogue()
         {
+            IInterviewCandidate candidate = FindCandidate(_selectedCandidateId);
             NoteEntry latest = FindLatestNote(_selectedCandidateId);
 
+            _portrait.style.backgroundColor = candidate.PortraitPlaceholderColor;
             _portrait.EnableInClassList(PortraitCalmClass, latest == null || latest.Reaction == Reaction.Calm);
             _portrait.EnableInClassList(PortraitNervousClass, latest != null && latest.Reaction == Reaction.Nervous);
             _portrait.EnableInClassList(PortraitPleasedClass, latest != null && latest.Reaction == Reaction.Pleased);
@@ -245,12 +291,18 @@ namespace MonstrInvest.Game
 
             if (latest != null)
             {
-                UiText.Bind(_answerLabel, UiText.AnswersTable, latest.TextKey);
+                UiText.Bind(_answerLabel, UiText.AnswersTable, latest.TextKey, candidate.AnswerArguments);
+            }
+            else
+            {
+                UiText.Unbind(_answerLabel);
+                _answerLabel.text = string.Empty;
             }
         }
 
         private void RefreshNotebook()
         {
+            IInterviewCandidate candidate = FindCandidate(_selectedCandidateId);
             _notebookList.Clear();
             bool hasNotes = false;
 
@@ -262,13 +314,13 @@ namespace MonstrInvest.Game
                 }
 
                 hasNotes = true;
-                _notebookList.Add(BuildNoteRow(note));
+                _notebookList.Add(BuildNoteRow(note, candidate));
             }
 
             _notebookEmptyLabel.EnableInClassList(HiddenClass, hasNotes);
         }
 
-        private VisualElement BuildNoteRow(NoteEntry note)
+        private VisualElement BuildNoteRow(NoteEntry note, IInterviewCandidate candidate)
         {
             var row = new VisualElement();
             row.AddToClassList(NoteClass);
@@ -279,7 +331,7 @@ namespace MonstrInvest.Game
 
             var answerLabel = new Label();
             answerLabel.AddToClassList(NoteAnswerClass);
-            UiText.Bind(answerLabel, UiText.AnswersTable, note.TextKey);
+            UiText.Bind(answerLabel, UiText.AnswersTable, note.TextKey, candidate.AnswerArguments);
 
             var marks = new VisualElement();
             marks.AddToClassList(NoteMarksClass);
@@ -313,8 +365,16 @@ namespace MonstrInvest.Game
 
         private void OnQuestionClicked(QuestionTypeDefinition questionType)
         {
-            StubCandidate candidate = FindCandidate(_selectedCandidateId);
+            IInterviewCandidate candidate = FindCandidate(_selectedCandidateId);
             _interview.Ask(candidate.Id, questionType, candidate.HasPreviousJob);
+        }
+
+        private void OnRoundStarted()
+        {
+            if (_candidates.Count > 0)
+            {
+                SelectCandidate(_candidates[0].Id);
+            }
         }
 
         private void OnQuestionAsked(NoteEntry note)
@@ -327,9 +387,9 @@ namespace MonstrInvest.Game
             RefreshNotebook();
         }
 
-        private StubCandidate FindCandidate(string candidateId)
+        private IInterviewCandidate FindCandidate(string candidateId)
         {
-            foreach (StubCandidate candidate in _candidates)
+            foreach (IInterviewCandidate candidate in _candidates)
             {
                 if (candidate.Id == candidateId)
                 {

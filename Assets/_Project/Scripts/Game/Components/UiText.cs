@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
@@ -16,6 +17,9 @@ namespace MonstrInvest.Game
         /// <summary>Ответы кандидатов.</summary>
         public const string AnswersTable = "Answers";
 
+        /// <summary>Виды, черты, вакансии, имена.</summary>
+        public const string ContentTable = "Content";
+
         private const string TextProperty = "text";
 
         public static void Bind(VisualElement element, string key)
@@ -26,6 +30,27 @@ namespace MonstrInvest.Game
         public static void Bind(VisualElement element, string tableName, string key)
         {
             element.SetBinding(TextProperty, new LocalizedString(tableName, key));
+        }
+
+        public static void Bind(
+            VisualElement element,
+            string tableName,
+            string key,
+            IReadOnlyDictionary<string, object> arguments)
+        {
+            var localizedString = new LocalizedString(tableName, key);
+
+            if (arguments != null && arguments.Count > 0)
+            {
+                localizedString.Arguments = new object[] { arguments };
+            }
+
+            element.SetBinding(TextProperty, localizedString);
+        }
+
+        public static void Unbind(VisualElement element)
+        {
+            element?.ClearBinding(TextProperty);
         }
     }
 }

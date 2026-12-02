@@ -453,6 +453,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 10cb4a4e110834c438564cb440b8e1bc, type: 2}
   - {fileID: 11400000, guid: e35c80a9f1e9ef246a9d776cc38b4e84, type: 2}
   - {fileID: 11400000, guid: bbd79cd078def0443a0a3db3cc8c8c63, type: 2}
+  _traitSignals:
+  - {fileID: 11400000, guid: 08b071906aacb044d9c189b312570bc6, type: 2}
+  - {fileID: 11400000, guid: 753085279d5169c419cd4b8444bc5685, type: 2}
+  - {fileID: 11400000, guid: 01ee46b48f6529e43a447c0aac86e1c1, type: 2}
+  - {fileID: 11400000, guid: 313f65ea8a27303469725027deac0b90, type: 2}
+  - {fileID: 11400000, guid: e4e2afc326168914c8625ebb698790c0, type: 2}
+  - {fileID: 11400000, guid: 793bdf6b8fdc648419b5c7366678cfdb, type: 2}
 --- !u!114 &1181816325
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604c684e3c10a90438bf71c79758057a, type: 3}
+  m_Name: signals_soul_of_company
+  m_EditorClassIdentifier: MonstrInvest.Core::MonstrInvest.Core.TraitSignalsDefinition
+  _id: signals_soul_of_company
+  _trait: {fileID: 11400000, guid: 7b63e331da6c1f943a8b1ae6ea108d2e, type: 2}
+  _fragments:
+  - _questionType: {fileID: 11400000, guid: 0447b8b5e8b9bf644921c3abac93bc88, type: 2}
+    _honesty: 0
+    _textKey: answer.soul_of_company.situational.01
+    _reaction: 2
+    _priority: 10
+  - _questionType: {fileID: 11400000, guid: 10cb4a4e110834c438564cb440b8e1bc, type: 2}
+    _honesty: 0
+    _textKey: answer.soul_of_company.salary.01
+    _reaction: 0
+    _priority: 5
