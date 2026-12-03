@@ -265,12 +265,12 @@ Assets/
 - **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
 
 ### Сервисы и типы подбора ответов (F3)
-- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`[cite: 3, 13].
-- `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`[cite: 4, 13].
-- `HonestyFilter` (`None`/честность фильтрации: `Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
-- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority` и `SeededRandom`, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`[cite: 5, 13].
-- `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета и аргументы подстановок для локализации)[cite: 13].
-- `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана[cite: 7, 13].
+- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`.
+- `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`.
+- `HonestyFilter` (`Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
+- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority` и `SeededRandom`, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`.
+- `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета и аргументы подстановок для локализации).
+- `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана.
 
 ---
 

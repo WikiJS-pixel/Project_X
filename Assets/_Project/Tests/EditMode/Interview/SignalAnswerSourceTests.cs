@@ -9,6 +9,12 @@ namespace MonstrInvest.Tests
 {
     public sealed class SignalAnswerSourceTests
     {
+        private const int OrderTestSeed = 12345;
+        private const int OrderTestCandidateCount = 8;
+        private const int OrderTestFragmentCount = 4;
+        private const int MinDifferentAnswers = 2;
+        private const string OrderTestTraitId = "trait_soul";
+
         private readonly List<UnityEngine.Object> _createdAssets = new();
 
         [TearDown]
@@ -39,12 +45,12 @@ namespace MonstrInvest.Tests
             var lieSource = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_conflict" }, isLying: true),
-                new SeededRandom(42));
+                seed: 42);
 
             var truthSource = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_conflict" }, isLying: false),
-                new SeededRandom(42));
+                seed: 42);
 
             InterviewAnswer lieAnswer = lieSource.GetAnswer("cand_0001", qType);
             InterviewAnswer truthAnswer = truthSource.GetAnswer("cand_0001", qType);
@@ -71,7 +77,7 @@ namespace MonstrInvest.Tests
             var source = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_pedant" }, isLying: false),
-                new SeededRandom(123));
+                seed: 123);
 
             InterviewAnswer result = source.GetAnswer("cand_0002", qType);
 
@@ -85,13 +91,13 @@ namespace MonstrInvest.Tests
             QuestionTypeDefinition qType = CreateQuestionType("question_skills", slotCost: 1, requiresPrevJob: false, "neutral.skills.only");
             TraitDefinition trait = CreateTrait("trait_technophobe");
 
-            AnswerFragment otherQuestionFragment = CreateFragment(qType, HonestyFilter.OnlyWhenLying, "answer.only_lie", Reaction.Nervous, priority: 5);
-            TraitSignalsDefinition signals = CreateSignals("signals_technophobe", trait, otherQuestionFragment);
+            AnswerFragment lyingOnlyFragment = CreateFragment(qType, HonestyFilter.OnlyWhenLying, "answer.only_lie", Reaction.Nervous, priority: 5);
+            TraitSignalsDefinition signals = CreateSignals("signals_technophobe", trait, lyingOnlyFragment);
 
             var source = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_technophobe" }, isLying: false),
-                new SeededRandom(777));
+                seed: 777);
 
             InterviewAnswer result = source.GetAnswer("cand_0003", qType);
 
@@ -114,12 +120,12 @@ namespace MonstrInvest.Tests
             var source1 = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_soul" }, isLying: false),
-                new SeededRandom(2026));
+                seed: 2026);
 
             var source2 = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_soul" }, isLying: false),
-                new SeededRandom(2026));
+                seed: 2026);
 
             Assert.AreEqual(source1.GetAnswer("cand_0001", qType).TextKey, source2.GetAnswer("cand_0001", qType).TextKey);
         }
@@ -135,7 +141,7 @@ namespace MonstrInvest.Tests
             var answerSource = new SignalAnswerSource(
                 new[] { signals },
                 (_, _) => new CandidateSignalContext(new[] { "trait_workaholic" }, isLying: false),
-                new SeededRandom(10));
+                seed: 10);
 
             var service = new InterviewService(answerSource);
             service.StartRound("vacancy_sales", new[] { "cand_0001", "cand_0002" });
@@ -156,7 +162,7 @@ namespace MonstrInvest.Tests
             var answerSource = new SignalAnswerSource(
                 Array.Empty<TraitSignalsDefinition>(),
                 (_, _) => new CandidateSignalContext(Array.Empty<string>(), isLying: false),
-                new SeededRandom(10));
+                seed: 10);
 
             var service = new InterviewService(answerSource);
             service.StartRound("vacancy_loader", new[] { "cand_0001" });
@@ -166,6 +172,101 @@ namespace MonstrInvest.Tests
             Assert.AreEqual(AskStatus.NoPreviousJob, status);
             Assert.AreEqual(2, service.Round.SlotsLeft);
             Assert.AreEqual(0, service.Round.Notes.Count);
+        }
+
+        [Test]
+        public void GetAnswer_ForSameCandidate_DoesNotDependOnCallOrder()
+        {
+            QuestionTypeDefinition qType = CreateQuestionType("question_personal", slotCost: 1, requiresPrevJob: false, "neutral.01");
+            TraitSignalsDefinition signals = CreateEqualPrioritySignals(qType);
+            SignalAnswerSource forward = CreateOrderTestSource(signals);
+            SignalAnswerSource backward = CreateOrderTestSource(signals);
+            var forwardAnswers = new Dictionary<string, string>();
+            var backwardAnswers = new Dictionary<string, string>();
+
+            for (int i = 0; i < OrderTestCandidateCount; i++)
+            {
+                forwardAnswers[OrderTestCandidateId(i)] = forward.GetAnswer(OrderTestCandidateId(i), qType).TextKey;
+            }
+
+            for (int i = OrderTestCandidateCount - 1; i >= 0; i--)
+            {
+                backwardAnswers[OrderTestCandidateId(i)] = backward.GetAnswer(OrderTestCandidateId(i), qType).TextKey;
+            }
+
+            for (int i = 0; i < OrderTestCandidateCount; i++)
+            {
+                Assert.AreEqual(
+                    forwardAnswers[OrderTestCandidateId(i)],
+                    backwardAnswers[OrderTestCandidateId(i)],
+                    $"Ответ {OrderTestCandidateId(i)} зависит от порядка вопросов");
+            }
+        }
+
+        [Test]
+        public void GetAnswer_WhenAskedTwice_ReturnsSameAnswer()
+        {
+            QuestionTypeDefinition qType = CreateQuestionType("question_personal", slotCost: 1, requiresPrevJob: false, "neutral.01");
+            SignalAnswerSource source = CreateOrderTestSource(CreateEqualPrioritySignals(qType));
+
+            string first = source.GetAnswer(OrderTestCandidateId(0), qType).TextKey;
+            string second = source.GetAnswer(OrderTestCandidateId(0), qType).TextKey;
+
+            Assert.AreEqual(first, second);
+        }
+
+        [Test]
+        public void GetAnswer_ForDifferentCandidates_UsesDifferentFragments()
+        {
+            QuestionTypeDefinition qType = CreateQuestionType("question_personal", slotCost: 1, requiresPrevJob: false, "neutral.01");
+            SignalAnswerSource source = CreateOrderTestSource(CreateEqualPrioritySignals(qType));
+            var keys = new HashSet<string>();
+
+            for (int i = 0; i < OrderTestCandidateCount; i++)
+            {
+                keys.Add(source.GetAnswer(OrderTestCandidateId(i), qType).TextKey);
+            }
+
+            Assert.GreaterOrEqual(keys.Count, MinDifferentAnswers, "Все кандидаты получили один ответ: выбор не случаен");
+        }
+
+        [Test]
+        public void GetAnswer_NoSignalsAndNoNeutralAnswers_Throws()
+        {
+            QuestionTypeDefinition qType = CreateQuestionType("question_personal", slotCost: 1, requiresPrevJob: false);
+            var source = new SignalAnswerSource(
+                Array.Empty<TraitSignalsDefinition>(),
+                (_, _) => new CandidateSignalContext(Array.Empty<string>(), isLying: false),
+                seed: OrderTestSeed);
+
+            Assert.Throws<InvalidOperationException>(() => source.GetAnswer(OrderTestCandidateId(0), qType));
+        }
+
+        private static string OrderTestCandidateId(int index)
+        {
+            return "cand_" + index;
+        }
+
+        // Сигналы черты: несколько равноценных фрагментов, выбор между ними решает только seed.
+        private TraitSignalsDefinition CreateEqualPrioritySignals(QuestionTypeDefinition questionType)
+        {
+            TraitDefinition trait = CreateTrait(OrderTestTraitId);
+            var fragments = new AnswerFragment[OrderTestFragmentCount];
+
+            for (int i = 0; i < OrderTestFragmentCount; i++)
+            {
+                fragments[i] = CreateFragment(questionType, HonestyFilter.Any, "answer.order." + i, Reaction.Calm, priority: 10);
+            }
+
+            return CreateSignals("signals_soul", trait, fragments);
+        }
+
+        private static SignalAnswerSource CreateOrderTestSource(TraitSignalsDefinition signals)
+        {
+            return new SignalAnswerSource(
+                new[] { signals },
+                (_, _) => new CandidateSignalContext(new[] { OrderTestTraitId }, isLying: false),
+                seed: OrderTestSeed);
         }
 
         private QuestionTypeDefinition CreateQuestionType(string id, int slotCost, bool requiresPrevJob, params string[] neutralKeys)

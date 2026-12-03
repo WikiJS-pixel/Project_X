@@ -4,34 +4,21 @@ using System.Collections.Generic;
 namespace MonstrInvest.Core
 {
     /// <summary>
-    /// Контекст кандидата, нужный для подбора сигнала по чертам и честности ответа.
-    /// </summary>
-    public readonly struct CandidateSignalContext
-    {
-        public CandidateSignalContext(IReadOnlyList<string> traitIds, bool isLying)
-        {
-            TraitIds = traitIds ?? Array.Empty<string>();
-            IsLying = isLying;
-        }
-
-        public IReadOnlyList<string> TraitIds { get; }
-        public bool IsLying { get; }
-    }
-
-    /// <summary>
     /// Источник ответов собеседования на базе TraitSignalsDefinition с откатом на нейтральные ответы.
+    /// Ответ зависит только от seed, кандидата и типа вопроса: не от порядка вопросов
+    /// и не от того, сколько ответов уже выдано. Поэтому его нельзя «перебросить» загрузкой сохранения.
     /// </summary>
     public sealed class SignalAnswerSource : IAnswerSource
     {
         private readonly Dictionary<string, TraitSignalsDefinition> _signalsByTraitId;
         private readonly Func<string, QuestionTypeDefinition, CandidateSignalContext> _contextProvider;
-        private readonly SeededRandom _random;
+        private readonly int _seed;
         private readonly List<AnswerFragment> _candidatesBuffer = new List<AnswerFragment>();
 
         public SignalAnswerSource(
             IEnumerable<TraitSignalsDefinition> signalDefinitions,
             Func<string, QuestionTypeDefinition, CandidateSignalContext> contextProvider,
-            SeededRandom random)
+            int seed)
         {
             if (signalDefinitions == null)
             {
@@ -39,21 +26,21 @@ namespace MonstrInvest.Core
             }
 
             _contextProvider = contextProvider ?? throw new ArgumentNullException(nameof(contextProvider));
-            _random = random ?? throw new ArgumentNullException(nameof(random));
+            _seed = seed;
             _signalsByTraitId = new Dictionary<string, TraitSignalsDefinition>();
 
-            foreach (TraitSignalsDefinition def in signalDefinitions)
+            foreach (TraitSignalsDefinition definition in signalDefinitions)
             {
-                if (def == null || def.Trait == null)
+                if (definition == null || definition.Trait == null)
                 {
                     continue;
                 }
 
-                string traitId = def.Trait.Id;
+                string traitId = definition.Trait.Id;
 
                 if (!string.IsNullOrWhiteSpace(traitId) && !_signalsByTraitId.ContainsKey(traitId))
                 {
-                    _signalsByTraitId.Add(traitId, def);
+                    _signalsByTraitId.Add(traitId, definition);
                 }
             }
         }
@@ -65,22 +52,25 @@ namespace MonstrInvest.Core
                 throw new ArgumentNullException(nameof(questionType));
             }
 
+            // Свой генератор на каждый вопрос: общий поток чисел сделал бы ответ зависимым от порядка вопросов.
+            var random = new SeededRandom(StableHash.Combine(_seed, candidateId, questionType.Id));
+
             CandidateSignalContext context = _contextProvider(candidateId, questionType);
-            AnswerFragment selected = SelectBestFragment(context.TraitIds, questionType, context.IsLying);
+            AnswerFragment selected = SelectBestFragment(context.TraitIds, questionType, context.IsLying, random);
 
             if (selected != null)
             {
                 return new InterviewAnswer(selected.TextKey, selected.Reaction);
             }
 
-            string neutralKey = PickNeutralKey(questionType);
-            return new InterviewAnswer(neutralKey, Reaction.Calm);
+            return new InterviewAnswer(PickNeutralKey(questionType, random), Reaction.Calm);
         }
 
         private AnswerFragment SelectBestFragment(
             IReadOnlyList<string> traitIds,
             QuestionTypeDefinition questionType,
-            bool isLying)
+            bool isLying,
+            SeededRandom random)
         {
             _candidatesBuffer.Clear();
             int maxPriority = int.MinValue;
@@ -138,7 +128,7 @@ namespace MonstrInvest.Core
                 return null;
             }
 
-            return _random.Pick(_candidatesBuffer);
+            return random.Pick(_candidatesBuffer);
         }
 
         private static bool MatchesHonesty(HonestyFilter filter, bool isLying)
@@ -152,16 +142,18 @@ namespace MonstrInvest.Core
             };
         }
 
-        private string PickNeutralKey(QuestionTypeDefinition questionType)
+        private static string PickNeutralKey(QuestionTypeDefinition questionType, SeededRandom random)
         {
             IReadOnlyList<string> neutralKeys = questionType.NeutralAnswerKeys;
 
+            // Пустой ключ молча показал бы игроку ошибку локализации. Падаем сразу: это ошибка контента,
+            // и её ловит тест InterviewContentTests.
             if (neutralKeys == null || neutralKeys.Count == 0)
             {
-                return string.Empty;
+                throw new InvalidOperationException($"У типа вопроса {questionType.Id} нет нейтральных ответов (Neutral Answer Keys).");
             }
 
-            return _random.Pick(neutralKeys);
+            return random.Pick(neutralKeys);
         }
     }
 }

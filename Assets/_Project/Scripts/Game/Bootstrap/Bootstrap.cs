@@ -57,8 +57,6 @@ namespace MonstrInvest.Game
                 return new StubAnswerSource();
             }
 
-            var random = new SeededRandom(DefaultInterviewSeed);
-
             return new SignalAnswerSource(
                 _traitSignals,
                 (candidateId, _) =>
@@ -70,7 +68,7 @@ namespace MonstrInvest.Game
 
                     return new CandidateSignalContext(null, false);
                 },
-                random);
+                DefaultInterviewSeed);
         }
     }
 }
