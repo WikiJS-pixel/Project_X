@@ -16,12 +16,14 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 267f8a3330247954db8ab099c73f2110, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 1065505992975057049
   m_TableData:
   - m_Id: 122661363712
     m_Localized: I have the usual experience. I did the job and almost nobody complained.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   - m_Id: 125412827136
     m_Localized: Well, I usually go with the flow. We'll figure something out.
     m_Metadata:
@@ -37,11 +39,77 @@ MonoBehaviour:
   - m_Id: 139807678464
     m_Localized: Task done. Not perfect, but on time and with no fire.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   - m_Id: 143326699520
     m_Localized: "They answered briefly: \u201CHe worked, no complaints.\u201D Nothing more."
     m_Metadata:
       m_Items: []
+  - m_Id: 470614237241344
+    m_Localized: First we should check the instructions and wording. I don't move without a clear protocol.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470625675108352
+    m_Localized: Everything is neatly sorted on my shelves, from notes to paperclips. Order keeps you sharp.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470628091027456
+    m_Localized: What matters most is that people listen and back each other up. A warm team gets things done.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 470630741827584
+    m_Localized: '{salary} sounds fair enough, though I care more that everyone on the team gets along well.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470637352050688
+    m_Localized: I can finish ahead of schedule and stay late if we need to push the result across the line.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470673725054976
+    m_Localized: Sleep is overrated, I never get tired... well, except when we run out of coffee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470676036116480
+    m_Localized: I'm completely easygoing, it's just my former coworkers kept doing everything backwards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470678116491264
+    m_Localized: Why ask such obvious questions? Did you even read the resume?
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 470694361030656
+    m_Localized: "For {vacancy} I've got everything covered \u2014 we'll hit top numbers in week one, guaranteed!"
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 470697112494080
+    m_Localized: "At {lastCompany} they still talk about me like a legend \u2014 the number just isn't picking up right now."
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 470699964620800
+    m_Localized: This box with buttons is blinking funny again. Wouldn't it be safer on paper?
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 470702179213312
+    m_Localized: I'm great with software, I'll pick up any spreadsheet... wait, what is this tab?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1065505992975057049
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 470678116491264
+        - id: 470694361030656
+        - id: 470628091027456
+        - id: 470699964620800
+        - id: 139807678464
+        - id: 470697112494080
+        - id: 122661363712

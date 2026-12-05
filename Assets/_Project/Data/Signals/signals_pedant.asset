@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604c684e3c10a90438bf71c79758057a, type: 3}
+  m_Name: signals_pedant
+  m_EditorClassIdentifier: MonstrInvest.Core::MonstrInvest.Core.TraitSignalsDefinition
+  _id: signals_pedant
+  _trait: {fileID: 11400000, guid: 0f7b65d9d3dc1704db64cf46cf960ac3, type: 2}
+  _fragments:
+  - _questionType: {fileID: 11400000, guid: 0447b8b5e8b9bf644921c3abac93bc88, type: 2}
+    _honesty: 0
+    _textKey: answer.pedant.situational.01
+    _reaction: 0
+    _priority: 10
+  - _questionType: {fileID: 11400000, guid: af67c6df4ffa81b4da71ddc367b14998, type: 2}
+    _honesty: 2
+    _textKey: answer.pedant.personal.01
+    _reaction: 2
+    _priority: 10

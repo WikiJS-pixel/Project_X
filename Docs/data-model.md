@@ -1,10 +1,14 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.1 · 30.11.2026**
+> **Версия 1.2 · 02.12.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.2
+- Уточнено хранение текстов/ключей типов вопросов и ответов в таблицах локализации (`UI` и `Answers`), а не в папке `Content`.
+- Зафиксированы типы и сервисы F3: `HonestyFilter`, `AnswerFragment`, `SignalAnswerSource`, `CandidateSignalContext`, `InterviewService`, а также экранный интерфейс `IInterviewCandidate` и расширение `UiText`.
 
 ### Изменения в 1.1
 - Unity 6.6: вместо устаревшего `UIDocument` — `PanelRenderer`; корневая разметка `UI/GameRoot.uxml` (разделы 3, 9).
@@ -165,6 +169,9 @@ Assets/
 | `Priority` | `int` | Больше — выбирается раньше, если подходит несколько |
 
 ### 4.4. `QuestionTypeDefinition` — тип вопроса (F3)
+Таблица Content хранит строки видов, черт, вакансий и имён (species.*, trait.*, vacancy.*, name.*).
+Названия и нейтральные ключи типов вопросов (question.*.name, question.*.neutral.*) лежат в таблице UI, а тексты/ключи ответов кандидатов (answer.*) — в таблице Answers.
+
 | Поле | Тип | Смысл |
 |---|---|---|
 | `Id` | `string` | `question_skills`, `question_situational`, `question_personal`, `question_salary`, `question_practical`, `question_reference_call` |
@@ -256,6 +263,14 @@ Assets/
 - **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `Mathf.Clamp`. Это правило — для **игровых метрик**. Настройки приложения живут по своим правилам (раздел 10.1): например, громкость — `float` от 0 до 1.
 - **Продуктивность и множители** — `float`.
 - **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
+
+### Сервисы и типы подбора ответов (F3)
+- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`.
+- `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`.
+- `HonestyFilter` (`Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
+- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority` и `SeededRandom`, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`.
+- `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета и аргументы подстановок для локализации).
+- `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана.
 
 ---
 

@@ -39,6 +39,54 @@ MonoBehaviour:
     m_Key: answer.neutral.reference_call.01
     m_Metadata:
       m_Items: []
+  - m_Id: 470614237241344
+    m_Key: answer.pedant.situational.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470625675108352
+    m_Key: answer.pedant.personal.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470628091027456
+    m_Key: answer.soul_of_company.situational.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470630741827584
+    m_Key: answer.soul_of_company.salary.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470637352050688
+    m_Key: answer.workaholic.practical.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470673725054976
+    m_Key: answer.workaholic.personal.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470676036116480
+    m_Key: answer.conflict_prone.situational.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470678116491264
+    m_Key: answer.conflict_prone.personal.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470694361030656
+    m_Key: answer.optimist_liar.skills.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470697112494080
+    m_Key: answer.optimist_liar.reference_call.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470699964620800
+    m_Key: answer.technophobe.practical.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470702179213312
+    m_Key: answer.technophobe.skills.01
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
