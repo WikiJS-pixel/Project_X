@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: vacancy_office_manager
   _nameKey: vacancy.office_manager.name
   _zone: 0
+  _economyRole: 3
   _stage: 1
   _baseProductivity: 1
   _salaryMin: 600
