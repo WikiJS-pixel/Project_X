@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: vacancy_loader
   _nameKey: vacancy.loader.name
   _zone: 1
+  _economyRole: 2
   _stage: 1
   _baseProductivity: 1
   _salaryMin: 500

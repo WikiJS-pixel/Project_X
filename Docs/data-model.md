@@ -1,10 +1,21 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.2 · 02.12.2026**
+> **Версия 1.3 · 05.12.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.3
+- F3: один тип вопроса одному кандидату — только один раз, `AskStatus` (раздел 5, Р-17).
+- F3: ответ кандидата зависит только от seed, кандидата и типа вопроса, а не от порядка вопросов (`StableHash`); нет нейтральных ответов — исключение, а не пустой ключ (раздел 5, Р-18).
+- Тексты: названия типов вопросов лежат в таблице `UI`, ответы кандидатов (включая нейтральные `answer.neutral.*`) — в `Answers` (раздел 4.4, Р-19).
+- F6, часть 1: `GameCalendar`, `CompanyService` (метрики, ход времени, флаги, кулдауны), `CompanyState` хранит флаги и кулдауны списками (разделы 5, Р-20).
+- F6, часть 2: `EconomyRole` у должности (раздел 4.5), формулы экономики `Core/Economy/` (раздел 5, Р-21, Р-22).
+- `BalanceConfig`: новые поля `MonthsPerStage`, `OrderPrice`, `OrdersPerProductivityPoint` (раздел 4.8, Р-23).
+- Модели: в `Core` не используем `HashSet` и `Dictionary` в сериализуемых классах — Unity их не сохраняет (раздел 5).
+- Метрики зажимаются через `Math.Clamp`, а не `Mathf.Clamp`: `Core` не использует `UnityEngine` для математики (раздел 5).
+- Структура тестов: подпапки по фичам, `Content/` и `Helpers/` (раздел 3).
 
 ### Изменения в 1.2
 - Уточнено хранение текстов/ключей типов вопросов и ответов в таблицах локализации (`UI` и `Answers`), а не в папке `Content`.
@@ -72,7 +83,7 @@ Assets/
   _Project/
     Scripts/
       Core/                   ← MonstrInvest.Core.asmdef
-        Common/               SeededRandom, общие типы
+        Common/               SeededRandom, StableHash, общие типы
         Candidates/           F1: определения видов, черт, вакансий; генератор
         Interview/            F3: пул вопросов, подбор ответа, блокнот
         Offer/                F4: оффер, мотивация, найм, отказы
@@ -112,6 +123,9 @@ Assets/
     Scenes/                   MainMenu.unity, Game.unity
     Prefabs/  Art/  Audio/  Settings/
     Tests/EditMode/           ← MonstrInvest.Tests.EditMode.asmdef
+      <Фича>/                 тесты по фичам: Settings, Interview, Company, Economy…
+      Content/                проверки контента: ассеты и строки локализации
+      Helpers/                общие помощники тестов (определения для тестов)
   ThirdParty/                 сторонние ассеты
 ```
 
@@ -170,7 +184,7 @@ Assets/
 
 ### 4.4. `QuestionTypeDefinition` — тип вопроса (F3)
 Таблица Content хранит строки видов, черт, вакансий и имён (species.*, trait.*, vacancy.*, name.*).
-Названия и нейтральные ключи типов вопросов (question.*.name, question.*.neutral.*) лежат в таблице UI, а тексты/ключи ответов кандидатов (answer.*) — в таблице Answers.
+Названия типов вопросов (`question.*.name`) лежат в таблице `UI`, а ответы кандидатов, включая нейтральные (`answer.neutral.<тип>.<номер>`), — в таблице `Answers`.
 
 | Поле | Тип | Смысл |
 |---|---|---|
@@ -186,6 +200,7 @@ Assets/
 | `Id` | `string` | `vacancy_sales` |
 | `NameKey` | `string` | `vacancy.sales.name` |
 | `Zone` | `WorkZone` | `Office` / `Warehouse` |
+| `EconomyRole` | `EconomyRole` | `None` / `Sales` / `Shipping` / `Morale`: на что должность влияет в экономике (GDD, раздел 5) |
 | `Stage` | `int` | С какого этапа компании открывается (1–4) |
 | `BaseProductivity` | `float` | Базовая продуктивность должности |
 | `SalaryMin`, `SalaryMax` | `int` | Рыночная вилка (в монетах) |
@@ -235,6 +250,11 @@ Assets/
 | `RejectionReputationDelta` | `int[3]` | шаблон / молчание / обратная связь |
 | `DefeatNegativeMonths` | `int` | 2 |
 | `WeeksPerMonth` | `int` | 4 |
+| `MonthsPerStage` | `int` | 3 (этап компании меняется по календарю) |
+| `OrderPrice` | `int` | задаём на прототипе (выручка с одного отгруженного заказа) |
+| `OrdersPerProductivityPoint` | `float` | задаём на прототипе (заказов в неделю на единицу продуктивности) |
+
+> Пока `BalanceConfig` не создан, числа передаются в сервисы параметрами (`EconomyParameters`, конструктор `GameCalendar`). `QuestionSlotsPerCandidate` пока константа `InterviewService.SlotsPerCandidate`: перенести в конфиг вместе с созданием ассета.
 
 ---
 
@@ -243,6 +263,7 @@ Assets/
 Модели **меняются во время игры** и потом попадут в сохранение. Правила:
 - Это **не** `MonoBehaviour` и **не** `ScriptableObject`, а обычные классы с `[Serializable]`.
 - На определения ссылаются **через `Id`** (`string`), не через ссылку на ассет. Ассет по `Id` находит `ContentDatabase` (появится в F1).
+- В сериализуемых моделях не используем `HashSet` и `Dictionary`: Unity их не сохраняет (`JsonUtility` молча теряет данные). Вместо них — `List` (для словарей список записей).
 - Менять состояние может только «владеющий» им сервис из `Core`: `InterviewService` меняет раунд, `OfferService` нанимает. Экраны только читают и вызывают методы.
 
 | Модель | Ключевые поля | Фича |
@@ -254,23 +275,31 @@ Assets/
 | `Offer` | `CandidateId`, `Tier` (`BelowMin`/`AroundMin`/`AboveExpected`), `Salary` | F4 |
 | `Rejection` | `CandidateId`, `Kind` (`Template`/`Silence`/`Feedback`) | F4 |
 | `Employee` | `Id`, `CandidateSnapshot` (копия `Candidate`), `Salary`, `OfferTier`, `HiredWeek`, `Loyalty` (0–100) | F4 |
-| `CompanyState` | `Week`, `Stage`, `Cash`, `Morale`, `Reputation`, `BossTrust`, `SalesPlan`, `ShipmentPlan`, `Employees`, `Flags` (`HashSet<string>`), `EventCooldowns` (`Dictionary<string,int>`), `CauseLog`, `RandomState` | F6 |
+| `CompanyState` | `Week`, `Stage`, `Cash`, `Morale`, `Reputation`, `BossTrust`, `SalesPlan`, `ShipmentPlan`, `Flags` (`List<string>`), `EventCooldowns` (`List<EventCooldown>`). Добавим позже: `Employees` (с F4), `CauseLog` (с F5), `RandomState` (с сохранениями) | F6 |
+| `EventCooldown` | `EventId`, `WeeksLeft` | F6 |
 | `CauseRecord` | `Week`, `EventId`, `Links` (`List<CauseLink>`), `MetricDeltas` | F5 |
 | `CauseLink` | `Kind` (`Trait`/`Hire`/`Offer`/`Flag`/`Metric`/`Choice`), `RefId`, `TextKey` | F5 |
 
 ### Единицы и диапазоны
-- **Деньги** — `int`, в «монетах», без дробей. Никаких `float` для денег.
-- **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `Mathf.Clamp`. Это правило — для **игровых метрик**. Настройки приложения живут по своим правилам (раздел 10.1): например, громкость — `float` от 0 до 1.
+- **Деньги** — `int`, в «монетах», без дробей. Никаких `float` для денег. Касса может быть отрицательной (два месячных отчёта подряд в минусе — поражение).
+- **Мораль, репутация, доверие босса, лояльность** — `int` от 0 до 100. Каждое изменение проходит через `CompanyService.Change`, который зажимает значение в этом диапазоне (`Math.Clamp`: `Core` не использует `Mathf`). Это правило — для **игровых метрик** (касса — исключение, см. выше). Настройки приложения живут по своим правилам (раздел 10.1): например, громкость — `float` от 0 до 1.
 - **Продуктивность и множители** — `float`.
 - **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
 
 ### Сервисы и типы подбора ответов (F3)
-- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`.
+- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`. `CheckAsk` и `Ask` возвращают `AskStatus` (`Ok`, `NoRound`, `UnknownCandidate`, `NoPreviousJob`, `AlreadyAsked`, `NotEnoughSlots`). Один тип вопроса одному кандидату можно задать только один раз (Р-17). Слоты — общий пул на раунд: `SlotsPerCandidate` на каждого кандидата.
 - `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`.
 - `HonestyFilter` (`Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
-- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority` и `SeededRandom`, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`.
+- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority`; среди равных выбирает отдельный `SeededRandom` на каждый вопрос (seed = `StableHash(seed, кандидат, тип вопроса)`), поэтому ответ не зависит от порядка вопросов, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`; если нейтральных ответов нет, бросает исключение (ошибка контента).
 - `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета и аргументы подстановок для локализации).
 - `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана.
+
+### Календарь, компания и экономика (F6)
+- `GameCalendar` (`Core/Calendar/`) — по номеру недели считает месяц, неделю в месяце и этап компании. Этап меняется каждые `MonthsPerStage` месяцев по календарю и не превышает 4.
+- `CompanyService` (`Core/Company/`) — единственный владелец `CompanyState`: метрики (`Get`, `Change`: мораль, репутация и доверие зажимаются в 0–100, касса нет), ход времени (`EndWeek`), флаги (`HasFlag`, `SetFlag`, `ClearFlag`) и кулдауны событий (`GetCooldown`, `SetCooldown`). События: `MetricChanged`, `WeekEnded`, `MonthEnded`, `WeekStarted`, `MonthStarted`, `StageChanged`. Порядок в `EndWeek`: `WeekEnded` → `MonthEnded` (если месяц закончился) → обновление состояния → `WeekStarted` → `MonthStarted` → `StageChanged`. С флагами и кулдаунами работаем только через сервис.
+- `EconomyRole` (`Core/Economy/`) — на что должность влияет в экономике; задаётся у `VacancyDefinition`.
+- `EconomyParameters`, `ProductivityCalculator`, `ProductionCalculator`, `SettlementCalculator`, `TeamMoraleCalculator`, `WorkerOutput`, `WeeklyProduction`, `MonthSettlement` (`Core/Economy/`) — формулы GDD, раздел 10, как чистые функции. Продуктивность: `P = базовая × ∏ множителей черт × K морали × K синергии` (K синергии пока 1). Выпуск считается по неделям: Sales даёт «Продано», Shipping — «Отгружено». Выручка за месяц = `min(Продано, Отгружено) × цена`, дробные заказы округляются вниз. Зарплаты и аренда списываются при расчёте месяца, события меняют кассу сразу. Числа берутся из `EconomyParameters`, позже из `BalanceConfig`.
+- `StableHash` (`Core/Common/`) — стабильный хэш строк (FNV-1a) для получения seed из нескольких значений. `string.GetHashCode` для этого не годится.
 
 ---
 

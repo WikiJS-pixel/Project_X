@@ -21,6 +21,9 @@ namespace MonstrInvest.Core
         [Tooltip("Офис или склад.")]
         [SerializeField] private WorkZone _zone;
 
+        [Tooltip("На что должность влияет в экономике: продажи, отгрузка или мораль. Без прямого влияния оставь None.")]
+        [SerializeField] private EconomyRole _economyRole;
+
         [Tooltip("С какого этапа компании открывается вакансия.")]
         [Range(MinStage, MaxStage)]
         [SerializeField] private int _stage = MinStage;
@@ -40,10 +43,18 @@ namespace MonstrInvest.Core
         public string Id => _id;
         public string NameKey => _nameKey;
         public WorkZone Zone => _zone;
+        public EconomyRole EconomyRole => _economyRole;
         public int Stage => _stage;
         public float BaseProductivity => _baseProductivity;
         public int SalaryMin => _salaryMin;
         public int SalaryMax => _salaryMax;
+
+        // internal: видно только внутри Core и в тестах (благодаря AssemblyInfo.cs).
+        internal void SetUpForTests(float baseProductivity, EconomyRole economyRole)
+        {
+            _baseProductivity = baseProductivity;
+            _economyRole = economyRole;
+        }
 
 #if UNITY_EDITOR
         // Вызывается редактором при каждой правке полей в Inspector: ловит ошибки заполнения сразу.

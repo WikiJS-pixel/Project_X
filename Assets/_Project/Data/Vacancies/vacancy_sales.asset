@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: vacancy_sales
   _nameKey: vacancy.sales.name
   _zone: 0
+  _economyRole: 1
   _stage: 1
   _baseProductivity: 1
   _salaryMin: 900
