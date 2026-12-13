@@ -107,6 +107,38 @@ MonoBehaviour:
     m_Key: ui.interview.notebook_empty
     m_Metadata:
       m_Items: []
+  - m_Id: 4826595305971712
+    m_Key: ui.resume.vacancy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826633759350784
+    m_Key: ui.resume.experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826693213609984
+    m_Key: ui.resume.education
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826722561155072
+    m_Key: ui.resume.last_company
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826767238881280
+    m_Key: ui.resume.salary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826814336720896
+    m_Key: ui.resume.experience_value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826867352723456
+    m_Key: ui.resume.first_job
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4826909329317888
+    m_Key: ui.resume.salary_value
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 339225d44bd9dfd4c94a54a9150adb8e
+    m_Address: Assets/_Project/Localization/Tables/Content Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b0cd781ce30e37442a5875eb266d1324
     m_Address: Assets/_Project/Localization/Tables/UI Shared Data.asset
     m_ReadOnly: 1

@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Content_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 339225d44bd9dfd4c94a54a9150adb8e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1709790191616
+    m_Localized: Zombie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580224
+    m_Localized: Vampire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580225
+    m_Localized: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580226
+    m_Localized: Werewolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580227
+    m_Localized: Grisha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580228
+    m_Localized: Boris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580229
+    m_Localized: Timothy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580230
+    m_Localized: Vlad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580231
+    m_Localized: Dracul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580232
+    m_Localized: Mirko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580233
+    m_Localized: Pavel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580234
+    m_Localized: Casper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580235
+    m_Localized: Boo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580236
+    m_Localized: Wolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580237
+    m_Localized: Fang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580238
+    m_Localized: Ragnar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580239
+    m_Localized: Sales Manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580240
+    m_Localized: Office Manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580241
+    m_Localized: Loader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580242
+    m_Localized: No formal education
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580243
+    m_Localized: Courses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580244
+    m_Localized: College
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580245
+    m_Localized: University
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580246
+    m_Localized: Midnight Crypt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580247
+    m_Localized: Warehouse No. 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580248
+    m_Localized: Archive of Darkness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580249
+    m_Localized: Swamp Logistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580250
+    m_Localized: Moonlight Holdings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709798580251
+    m_Localized: Phantom & Co.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

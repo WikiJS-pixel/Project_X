@@ -1,0 +1,36 @@
+.resume-card {
+    flex-grow: 1;
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    border-width: 2px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.resume-card__name {
+    font-size: var(--font-size-heading);
+    color: var(--color-ink);
+    -unity-font-style: bold;
+}
+
+.resume-card__species {
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-body);
+    color: var(--color-ink-muted);
+}
+
+.resume-card__row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: var(--space-1);
+}
+
+.resume-card__caption {
+    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
+}
+
+.resume-card__value {
+    font-size: var(--font-size-body);
+    color: var(--color-ink);
+}
