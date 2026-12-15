@@ -1,0 +1,26 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="ResumeCardRoot" class="resume-card">
+        <ui:Label name="NameLabel" class="resume-card__name"/>
+        <ui:Label name="SpeciesLabel" class="resume-card__species"/>
+        <ui:VisualElement class="resume-card__row">
+            <ui:Label name="VacancyCaptionLabel" class="resume-card__caption"/>
+            <ui:Label name="VacancyValueLabel" class="resume-card__value"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="resume-card__row">
+            <ui:Label name="ExperienceCaptionLabel" class="resume-card__caption"/>
+            <ui:Label name="ExperienceValueLabel" class="resume-card__value"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="resume-card__row">
+            <ui:Label name="EducationCaptionLabel" class="resume-card__caption"/>
+            <ui:Label name="EducationValueLabel" class="resume-card__value"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="resume-card__row">
+            <ui:Label name="LastCompanyCaptionLabel" class="resume-card__caption"/>
+            <ui:Label name="LastCompanyValueLabel" class="resume-card__value"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="resume-card__row">
+            <ui:Label name="SalaryCaptionLabel" class="resume-card__caption"/>
+            <ui:Label name="SalaryValueLabel" class="resume-card__value"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
