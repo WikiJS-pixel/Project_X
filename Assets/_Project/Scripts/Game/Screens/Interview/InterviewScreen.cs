@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 using MonstrInvest.Core;
 
@@ -24,6 +25,7 @@ namespace MonstrInvest.Game
         private const string NotebookTitleLabelName = "NotebookTitleLabel";
         private const string NotebookEmptyLabelName = "NotebookEmptyLabel";
         private const string NotebookListName = "NotebookList";
+        private const string ResumeHostName = "ResumeHost";
 
         private const string TitleKey = "ui.interview.title";
         private const string CandidatesTitleKey = "ui.interview.candidates_title";
@@ -56,6 +58,9 @@ namespace MonstrInvest.Game
         private const string MinusSymbol = "−";
         private const string QuestionSymbol = "?";
 
+        [Tooltip("Разметка карточки резюме (UI/Components/ResumeCard.uxml).")]
+        [SerializeField] private VisualTreeAsset _resumeCardLayout;
+
         private readonly Dictionary<string, Button> _tabs = new Dictionary<string, Button>();
         private readonly Dictionary<QuestionTypeDefinition, Button> _questionButtons = new Dictionary<QuestionTypeDefinition, Button>();
         private readonly Dictionary<string, QuestionTypeDefinition> _questionTypesById = new Dictionary<string, QuestionTypeDefinition>();
@@ -77,6 +82,8 @@ namespace MonstrInvest.Game
         private Label _notebookTitleLabel;
         private Label _notebookEmptyLabel;
         private ScrollView _notebookList;
+        private VisualElement _resumeHost;
+        private ResumeCard _resumeCard;
 
         /// <summary>Передаёт экрану раунд, типы вопросов и кандидатов. Вызывает Bootstrap.</summary>
         public void Initialize(
@@ -111,6 +118,7 @@ namespace MonstrInvest.Game
             _answerLabel = Require<Label>(AnswerLabelName);
             _questionButtonsContainer = Require<VisualElement>(QuestionButtonsName);
             _notebookList = Require<ScrollView>(NotebookListName);
+            _resumeHost = Require<VisualElement>(ResumeHostName);
         }
 
         protected override void OnShown()
@@ -120,7 +128,13 @@ namespace MonstrInvest.Game
                 throw new InvalidOperationException("InterviewScreen показан до Initialize: Bootstrap должен передать раунд и данные.");
             }
 
+            if (_resumeCardLayout == null)
+            {
+                throw new InvalidOperationException("У InterviewScreen не задан Resume Card Layout (UI/Components/ResumeCard.uxml).");
+            }
+
             BindStaticTexts();
+            BuildResumeCard();
             BuildTabs();
             BuildQuestionButtons();
 
@@ -146,6 +160,9 @@ namespace MonstrInvest.Game
             _tabs.Clear();
             _questionButtons.Clear();
 
+            ResumeCard resumeCard = _resumeCard;
+            _resumeCard = null;
+
             // В Unity 6.6 при выгрузке сцены PanelRenderer освобождает элементы раньше OnDisable:
             // если panel == null, дерево уже разобрано и трогать элементы нельзя.
             if (_candidateTabs == null || _candidateTabs.panel == null)
@@ -155,6 +172,9 @@ namespace MonstrInvest.Game
 
             UnbindStaticTexts();
             UiText.Unbind(_answerLabel);
+
+            resumeCard?.Unbind();
+            _resumeHost.Clear();
 
             _candidateTabs.Clear();
             _questionButtonsContainer.Clear();
@@ -179,6 +199,21 @@ namespace MonstrInvest.Game
             UiText.Unbind(_askTitleLabel);
             UiText.Unbind(_notebookTitleLabel);
             UiText.Unbind(_notebookEmptyLabel);
+        }
+
+        // Карточка создаётся при каждом показе экрана: Unbind() снимает и подписи, поэтому переиспользовать её нельзя.
+        private void BuildResumeCard()
+        {
+            _resumeHost.Clear();
+
+            VisualElement cardRoot = _resumeCardLayout.Instantiate();
+            _resumeHost.Add(cardRoot);
+            _resumeCard = new ResumeCard(cardRoot);
+        }
+
+        private void ShowResume(IInterviewCandidate candidate)
+        {
+            _resumeCard.Show(candidate.Resume);
         }
 
         private void BuildTabs()
@@ -241,6 +276,7 @@ namespace MonstrInvest.Game
         private void SelectCandidate(string candidateId)
         {
             _selectedCandidateId = candidateId;
+            ShowResume(FindCandidate(candidateId));
 
             foreach (KeyValuePair<string, Button> tab in _tabs)
             {

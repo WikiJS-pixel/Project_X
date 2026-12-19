@@ -61,7 +61,8 @@ MonoBehaviour:
   - m_Id: 470630741827584
     m_Localized: '{salary} sounds fair enough, though I care more that everyone on the team gets along well.'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   - m_Id: 470637352050688
     m_Localized: I can finish ahead of schedule and stay late if we need to push the result across the line.
     m_Metadata:
@@ -69,11 +70,13 @@ MonoBehaviour:
   - m_Id: 470673725054976
     m_Localized: Sleep is overrated, I never get tired... well, except when we run out of coffee.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   - m_Id: 470676036116480
     m_Localized: I'm completely easygoing, it's just my former coworkers kept doing everything backwards.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   - m_Id: 470678116491264
     m_Localized: Why ask such obvious questions? Did you even read the resume?
     m_Metadata:
@@ -97,7 +100,8 @@ MonoBehaviour:
   - m_Id: 470702179213312
     m_Localized: I'm great with software, I'll pick up any spreadsheet... wait, what is this tab?
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 1065505992975057049
   references:
     version: 2
     RefIds:
@@ -113,3 +117,7 @@ MonoBehaviour:
         - id: 139807678464
         - id: 470697112494080
         - id: 122661363712
+        - id: 470702179213312
+        - id: 470630741827584
+        - id: 470676036116480
+        - id: 470673725054976

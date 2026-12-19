@@ -18,3 +18,4 @@ MonoBehaviour:
   _requiresPreviousJob: 0
   _neutralAnswerKeys:
   - answer.neutral.salary.01
+  _checkedFields: 03000000i

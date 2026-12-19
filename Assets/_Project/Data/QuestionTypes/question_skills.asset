@@ -18,3 +18,4 @@ MonoBehaviour:
   _requiresPreviousJob: 0
   _neutralAnswerKeys:
   - answer.neutral.skills.01
+  _checkedFields: 0000000001000000i

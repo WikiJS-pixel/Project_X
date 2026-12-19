@@ -119,6 +119,25 @@ namespace MonstrInvest.Tests
         }
 
         [Test]
+        public void EveryResumeField_IsCheckedBySomeQuestionType()
+        {
+            var checkedFields = new HashSet<ResumeField>();
+
+            foreach (QuestionTypeDefinition definition in LoadAll())
+            {
+                foreach (ResumeField field in definition.CheckedFields)
+                {
+                    checkedFields.Add(field);
+                }
+            }
+
+            foreach (ResumeField field in System.Enum.GetValues(typeof(ResumeField)))
+            {
+                Assert.IsTrue(checkedFields.Contains(field), $"Ни один вопрос не проверяет пункт резюме {field}: ложь в нём нельзя поймать");
+            }
+        }
+
+        [Test]
         public void OnlyReferenceCall_RequiresPreviousJob()
         {
             foreach (QuestionTypeDefinition definition in LoadAll())
