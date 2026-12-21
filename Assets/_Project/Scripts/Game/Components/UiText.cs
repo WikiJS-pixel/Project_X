@@ -32,6 +32,10 @@ namespace MonstrInvest.Game
             element.SetBinding(TextProperty, new LocalizedString(tableName, key));
         }
 
+        /// <summary>
+        /// Привязка со значениями подстановок. Значение LocalizedArgument становится вложенной строкой
+        /// (меняется вместе с языком), остальные значения подставляются как есть.
+        /// </summary>
         public static void Bind(
             VisualElement element,
             string tableName,
@@ -42,7 +46,25 @@ namespace MonstrInvest.Game
 
             if (arguments != null && arguments.Count > 0)
             {
-                localizedString.Arguments = new object[] { arguments };
+                Dictionary<string, object> plainArguments = null;
+
+                foreach (KeyValuePair<string, object> argument in arguments)
+                {
+                    if (argument.Value is LocalizedArgument nested)
+                    {
+                        localizedString.Add(argument.Key, new LocalizedString(nested.TableName, nested.Key));
+                    }
+                    else
+                    {
+                        plainArguments ??= new Dictionary<string, object>();
+                        plainArguments.Add(argument.Key, argument.Value);
+                    }
+                }
+
+                if (plainArguments != null)
+                {
+                    localizedString.Arguments = new object[] { plainArguments };
+                }
             }
 
             element.SetBinding(TextProperty, localizedString);

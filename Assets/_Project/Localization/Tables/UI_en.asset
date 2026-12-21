@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: b0cd781ce30e37442a5875eb266d1324, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 5431927638633742441
   m_TableData:
   - m_Id: 1166032232448
     m_Localized: MonstrInvest
@@ -93,7 +94,8 @@ MonoBehaviour:
   - m_Id: 338211841761280
     m_Localized: Candidates
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5431927638633742441
   - m_Id: 338213418819584
     m_Localized: 'Questions left:'
     m_Metadata:
@@ -129,19 +131,33 @@ MonoBehaviour:
   - m_Id: 4826767238881280
     m_Localized: Expected salary
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5431927638633742441
   - m_Id: 4826814336720896
     m_Localized: '{years} yrs '
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5431927638633742441
   - m_Id: 4826867352723456
     m_Localized: First job
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5431927638633742441
   - m_Id: 4826909329317888
     m_Localized: "{salary} coins\t"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5431927638633742441
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5431927638633742441
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 4826867352723456
+        - id: 4826767238881280
+        - id: 338211841761280
+        - id: 4826909329317888
+        - id: 4826814336720896

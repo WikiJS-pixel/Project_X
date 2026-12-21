@@ -18,3 +18,4 @@ MonoBehaviour:
   _requiresPreviousJob: 1
   _neutralAnswerKeys:
   - answer.neutral.reference_call.01
+  _checkedFields: 02000000i

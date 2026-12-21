@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: species_ghost
   m_EditorClassIdentifier: MonstrInvest.Core::MonstrInvest.Core.SpeciesDefinition
   _id: species_ghost
-  _nameKey: sspecies.ghost.name
+  _nameKey: species.ghost.name
   _typicalTraits:
   - _trait: {fileID: 11400000, guid: 69063d316ab86424880167235bbf044f, type: 2}
     _weight: 2

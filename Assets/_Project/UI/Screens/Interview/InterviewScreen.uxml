@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="/Assets/_Project/UI/Screens/Interview/InterviewScreen.uss" />
+    <Style src="/Assets/_Project/UI/Components/ResumeCard.uss" />
     <ui:VisualElement name="Root" class="screen interview">
 
         <ui:VisualElement class="interview__column interview__column--candidates">
@@ -18,7 +19,7 @@
 
             <ui:VisualElement class="interview__card-row">
                 <ui:VisualElement name="Portrait" class="interview__portrait" />
-                <!-- Сюда встанет компонент «Резюме» (F1) -->
+                <!-- Сюда экран кладёт компонент «Резюме» (UI/Components/ResumeCard.uxml) -->
                 <ui:VisualElement name="ResumeHost" class="interview__resume" />
             </ui:VisualElement>
 

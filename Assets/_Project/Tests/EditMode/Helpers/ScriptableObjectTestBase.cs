@@ -49,6 +49,15 @@ namespace MonstrInvest.Tests
             return trait;
         }
 
+        protected QuestionTypeDefinition CreateQuestionType(string id, params ResumeField[] checkedFields)
+        {
+            var questionType = ScriptableObject.CreateInstance<QuestionTypeDefinition>();
+            _created.Add(questionType);
+            SetPrivateField(questionType, "_id", id);
+            SetPrivateField(questionType, "_checkedFields", new List<ResumeField>(checkedFields));
+            return questionType;
+        }
+
         protected static void SetPrivateField(object target, string fieldName, object value)
         {
             FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);

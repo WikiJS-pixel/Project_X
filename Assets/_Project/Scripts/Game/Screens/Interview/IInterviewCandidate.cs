@@ -4,15 +4,23 @@ using UnityEngine;
 namespace MonstrInvest.Game
 {
     /// <summary>
-    /// Минимальные данные кандидата для отображения на экране собеседования.
-    /// Реализуется заглушкой до готовности F1 и адаптером над Candidate после F1.
+    /// Данные кандидата для экрана собеседования: имя, портрет, резюме и подстановки в ответы.
+    /// Реализует CandidateInterviewAdapter над настоящим Candidate.
     /// </summary>
     public interface IInterviewCandidate
     {
         string Id { get; }
+
         string NameKey { get; }
+
         bool HasPreviousJob { get; }
+
         Color PortraitPlaceholderColor { get; }
+
+        /// <summary>Что показывает карточка резюме (только заявленное, не правда).</summary>
+        ResumeData Resume { get; }
+
+        /// <summary>Значения подстановок {name}, {species}, {lastCompany}, {vacancy}, {salary} для текстов ответов.</summary>
         IReadOnlyDictionary<string, object> AnswerArguments { get; }
     }
 }
