@@ -1,10 +1,18 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.3 · 05.12.2026**
+> **Версия 1.4 · 22.12.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.4
+- F1: `Candidate` хранит видимое резюме (`ClaimedExperienceYears`, `ClaimedEducationKey`, `LastCompanyKey`) и скрытую правду (`RealExperienceYears`, `RealEducationKey`); приукрашенные пункты — `EmbellishedFields` (раздел 5).
+- F1: `CandidateGenerator` собирает кандидатов раунда из вида, черт, мотивации и имени; один seed + вакансия + номер раунда дают одних и тех же кандидатов, `Id` идут по счётчику через раунды (`cand_0001`, ...) (раздел 5).
+- F1: карточка резюме `ResumeCard` (`UI/Components/ResumeCard.uxml` + `.uss`), `ResumeData`, `CandidateInterviewAdapter`; тексты резюме: `Content` (виды, имена, вакансии, образование, компании) и ключи `ui.resume.*` в `UI` (разделы 5, 7).
+- F4, шаг 1: типы `OfferTier`, `RejectionKind`, `Offer`, `Rejection`, `Employee` и `OfferCalculator` в `Core/Offer/` (раздел 5, Р-29, Р-30).
+- `BalanceConfig` создан в `Core/Balance/`, пока с полями F4: `OfferTierSalaryMultipliers`, `RejectionReputationDelta` (раздел 4.8, Р-31, Р-32).
+- Р-22: `Candidate.Productivity` остаётся в модели, формулы его не используют; убрать до релиза среза.
 
 ### Изменения в 1.3
 - F3: один тип вопроса одному кандидату — только один раз, `AskStatus` (раздел 5, Р-17).
@@ -246,15 +254,15 @@ Assets/
 | `WeeklyRent` | `int` | задаём на прототипе |
 | `StartMorale`, `StartReputation`, `StartBossTrust` | `int` | 50 |
 | `MoraleFactorAtZero`, `MoraleFactorAtHundred` | `float` | 0.5, 1.0 |
-| `OfferTierSalaryMultipliers` | `float[3]` | ниже минимума / около / выше ожиданий |
-| `RejectionReputationDelta` | `int[3]` | шаблон / молчание / обратная связь |
+| `OfferTierSalaryMultipliers` | `float[3]` | 0.85 / 1.0 / 1.1 (порядок `OfferTier`: ниже минимума / около / выше ожиданий; подобрать на прототипе) |
+| `RejectionReputationDelta` | `int[3]` | 0 / -5 / 3 (порядок `RejectionKind`: шаблон / молчание / обратная связь; подобрать на прототипе) |
 | `DefeatNegativeMonths` | `int` | 2 |
 | `WeeksPerMonth` | `int` | 4 |
 | `MonthsPerStage` | `int` | 3 (этап компании меняется по календарю) |
 | `OrderPrice` | `int` | задаём на прототипе (выручка с одного отгруженного заказа) |
 | `OrdersPerProductivityPoint` | `float` | задаём на прототипе (заказов в неделю на единицу продуктивности) |
 
-> Пока `BalanceConfig` не создан, числа передаются в сервисы параметрами (`EconomyParameters`, конструктор `GameCalendar`). `QuestionSlotsPerCandidate` пока константа `InterviewService.SlotsPerCandidate`: перенести в конфиг вместе с созданием ассета.
+> `BalanceConfig` создан (Р-31), пока в нём только поля F4. Остальные числа по-прежнему передаются в сервисы параметрами (`EconomyParameters`, конструктор `GameCalendar`), а `QuestionSlotsPerCandidate` остаётся константой `InterviewService.SlotsPerCandidate`: переносим в конфиг по одному сервису, предупредив владельца. Числа F4 читаются через `GetOfferTierSalaryMultiplier(OfferTier)` и `GetRejectionReputationDelta(RejectionKind)`; если длина массива не равна 3, метод бросает `InvalidOperationException`. Порядок значений в `OfferTier` и `RejectionKind` менять нельзя: по нему индексируются массивы.
 
 ---
 
@@ -268,7 +276,7 @@ Assets/
 
 | Модель | Ключевые поля | Фича |
 |---|---|---|
-| `Candidate` | `Id`, `SpeciesId`, `NameKey`, `VacancyId`, `TraitIds` (`List<string>`), `Motivation` (`Money`/`Stability`/`Career`/`JustNeedJob`), `ExpectedSalary`, `MinSalary`, `Productivity` (`float`), `EmbellishedFields` (`List<ResumeField>`), `HasPreviousJob`, `IsStar` | F1 |
+| `Candidate` | `Id`, `SpeciesId`, `NameKey`, `VacancyId`, `TraitIds` (`List<string>`), `Motivation` (`Money`/`Stability`/`Career`/`JustNeedJob`), `ExpectedSalary`, `MinSalary`, `Productivity` (`float`, пока не используется, Р-22), `EmbellishedFields` (`List<ResumeField>`), `HasPreviousJob`, `IsStar`. Резюме (видит игрок): `ClaimedExperienceYears`, `ClaimedEducationKey`, `LastCompanyKey`. Правда (скрыта): `RealExperienceYears`, `RealEducationKey`. Вычисляемое: `IsLying` (есть хотя бы один приукрашенный пункт) | F1 |
 | `ResumeField` (enum) | `Experience`, `Education`, `PreviousJobs`, `Salary` | F1 |
 | `InterviewRound` | `VacancyId`, `CandidateIds`, `SlotsTotal`, `SlotsLeft`, `Notes` (`List<NoteEntry>`) | F3 |
 | `NoteEntry` | `CandidateId`, `QuestionTypeId`, `TextKey`, `Reaction`, `PlayerMark` (`None`/`Plus`/`Minus`/`Question`) | F3 |
@@ -300,6 +308,13 @@ Assets/
 - `EconomyRole` (`Core/Economy/`) — на что должность влияет в экономике; задаётся у `VacancyDefinition`.
 - `EconomyParameters`, `ProductivityCalculator`, `ProductionCalculator`, `SettlementCalculator`, `TeamMoraleCalculator`, `WorkerOutput`, `WeeklyProduction`, `MonthSettlement` (`Core/Economy/`) — формулы GDD, раздел 10, как чистые функции. Продуктивность: `P = базовая × ∏ множителей черт × K морали × K синергии` (K синергии пока 1). Выпуск считается по неделям: Sales даёт «Продано», Shipping — «Отгружено». Выручка за месяц = `min(Продано, Отгружено) × цена`, дробные заказы округляются вниз. Зарплаты и аренда списываются при расчёте месяца, события меняют кассу сразу. Числа берутся из `EconomyParameters`, позже из `BalanceConfig`.
 - `StableHash` (`Core/Common/`) — стабильный хэш строк (FNV-1a) для получения seed из нескольких значений. `string.GetHashCode` для этого не годится.
+
+### Оффер, найм и отказы (F4)
+- `OfferTier` (`BelowMin`, `AroundMin`, `AboveExpected`) и `RejectionKind` (`Template`, `Silence`, `Feedback`) (`Core/Offer/`): порядок значений фиксирован, по нему `BalanceConfig` хранит массивы.
+- `Offer`: пустой `CandidateId` и отрицательная зарплата запрещены. `Rejection`: пустой `CandidateId` запрещён.
+- `Employee`: `Id` (`emp_0001`) выдаёт `Core`, неделя найма начинается с первой, лояльность зажимается в 0–100 (`Math.Clamp`). Список сотрудников в `CompanyState` и метод его изменения в `CompanyService` добавим после согласования (Р-33).
+- `OfferCalculator` (`Core/Offer/`): зарплата ступеней `BelowMin` и `AroundMin` считается от `Candidate.MinSalary`, ступени `AboveExpected` от `Candidate.ExpectedSalary`; результат умножается на множитель из `BalanceConfig` и округляется от половины вверх (`MidpointRounding.AwayFromZero`) (Р-30). `ExceedsBossCeiling` возвращает true, когда зарплата оффера больше `VacancyDefinition.SalaryMax`: это потолок босса (Р-29). Калькулятор состояние не меняет.
+- Изменение репутации за отказ берётся из `RejectionReputationDelta` (Р-32). Стоимость обратной связи в слотах вопроса пока не определена (Р-34).
 
 ---
 
