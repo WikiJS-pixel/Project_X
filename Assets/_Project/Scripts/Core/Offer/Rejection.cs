@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MonstrInvest.Core
 {
-    /// Отказ одному из не выбранных кандидатов. Поля — по Docs/data-model.md, раздел 5.
+    /// Отказ кандидату, который не получил оффер.
     [Serializable]
     public sealed class Rejection
     {

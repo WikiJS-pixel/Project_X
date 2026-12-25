@@ -4,7 +4,6 @@ using UnityEngine;
 namespace MonstrInvest.Core
 {
     /// Нанятый сотрудник. Поля — по Docs/data-model.md, раздел 5.
-    /// Id выдаёт Core по счётчику (emp_0001), см. раздел 6. Список сотрудников в CompanyState добавим следующим шагом.
     [Serializable]
     public sealed class Employee
     {
@@ -25,14 +24,9 @@ namespace MonstrInvest.Core
                 throw new ArgumentException("Id сотрудника не может быть пустым.", nameof(id));
             }
 
-            if (salary < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(salary), "Зарплата не может быть отрицательной.");
-            }
-
             if (hiredWeek < GameCalendar.FirstWeek)
             {
-                throw new ArgumentOutOfRangeException(nameof(hiredWeek), "Неделя найма начинается с первой.");
+                throw new ArgumentOutOfRangeException(nameof(hiredWeek), "Неделя найма не может быть раньше первой.");
             }
 
             _id = id;
@@ -48,6 +42,8 @@ namespace MonstrInvest.Core
         public int Salary => _salary;
         public OfferTier OfferTier => _offerTier;
         public int HiredWeek => _hiredWeek;
+
+        /// 0–100.
         public int Loyalty => _loyalty;
     }
 }
