@@ -1,10 +1,14 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.4 · 22.12.2026**
+> **Версия 1.5 · 24.12.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.5
+- F4, шаг 2: `OfferService` (оффер, найм, отказы), `OfferStatus`, `OfferSettings` в `Core/Offer/`; у `Employee` добавлены `MinLoyalty`/`MaxLoyalty` и проверка недели найма (раздел 5, Р-35…Р-38).
+- Список сотрудников и отказов пока хранит `OfferService`; `CompanyState` и `CompanyService` не менялись (Р-33, Р-35).
 
 ### Изменения в 1.4
 - F1: `Candidate` хранит видимое резюме (`ClaimedExperienceYears`, `ClaimedEducationKey`, `LastCompanyKey`) и скрытую правду (`RealExperienceYears`, `RealEducationKey`); приукрашенные пункты — `EmbellishedFields` (раздел 5).
@@ -312,8 +316,10 @@ Assets/
 ### Оффер, найм и отказы (F4)
 - `OfferTier` (`BelowMin`, `AroundMin`, `AboveExpected`) и `RejectionKind` (`Template`, `Silence`, `Feedback`) (`Core/Offer/`): порядок значений фиксирован, по нему `BalanceConfig` хранит массивы.
 - `Offer`: пустой `CandidateId` и отрицательная зарплата запрещены. `Rejection`: пустой `CandidateId` запрещён.
-- `Employee`: `Id` (`emp_0001`) выдаёт `Core`, неделя найма начинается с первой, лояльность зажимается в 0–100 (`Math.Clamp`). Список сотрудников в `CompanyState` и метод его изменения в `CompanyService` добавим после согласования (Р-33).
+- `Employee`: `Id` (`emp_0001`) выдаёт `OfferService`, неделя найма начинается с первой (раньше — `ArgumentOutOfRangeException`), лояльность зажимается в `MinLoyalty`…`MaxLoyalty` (0–100, `Math.Clamp`). Пока список сотрудников хранит `OfferService`; перенос в `CompanyState` и метод в `CompanyService` — после согласования (Р-33, Р-35).
 - `OfferCalculator` (`Core/Offer/`): зарплата ступеней `BelowMin` и `AroundMin` считается от `Candidate.MinSalary`, ступени `AboveExpected` от `Candidate.ExpectedSalary`; результат умножается на множитель из `BalanceConfig` и округляется от половины вверх (`MidpointRounding.AwayFromZero`) (Р-30). `ExceedsBossCeiling` возвращает true, когда зарплата оффера больше `VacancyDefinition.SalaryMax`: это потолок босса (Р-29). Калькулятор состояние не меняет.
+- `OfferService` (`Core/Offer/`): `MakeOffer(кандидаты раунда, id, ступень, вакансия, вид отказа)` возвращает `OfferStatus` (`Hired`, `HiredOverCeiling`, `Declined`, `UnknownCandidate`, `AlreadyHired`). Оффер берётся у `OfferCalculator`. Если зарплата ниже `MinSalary` кандидата, он отказывается и ничего не меняется (Р-36). Иначе сотрудник нанимается; при оффере выше потолка босса падает `BossTrust` (Р-37); остальным кандидатам раунда выдаётся отказ выбранного вида, повторно никому (Р-38). Метрики меняет через делегат `Action<MetricType, int>` (в игре это `CompanyService.Change`), неделю берёт через `Func<int>`. Состояние хранит в `Employees` и `Rejections`, события `CandidateHired`, `CandidateRejected`. `Preview` показывает оффер без изменений.
+- `OfferSettings` (`Core/Offer/`): штраф доверия босса за оффер выше потолка, стартовая лояльность, изменение репутации по видам отказа. Числа временные, до переноса в `BalanceConfig` (Р-38).
 - Изменение репутации за отказ берётся из `RejectionReputationDelta` (Р-32). Стоимость обратной связи в слотах вопроса пока не определена (Р-34).
 
 ---
