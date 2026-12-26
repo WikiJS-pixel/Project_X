@@ -29,6 +29,9 @@ namespace MonstrInvest.Core
         [Tooltip("Какие пункты резюме проверяет вопрос: если кандидат приукрасил один из них, он отвечает «лживым» фрагментом")]
         [SerializeField] private List<ResumeField> _checkedFields = new List<ResumeField>();
 
+        [Tooltip("Ответы по мотивации кандидата. Если подходящий есть, он важнее ответов по чертам. Сейчас нужны только зарплатному вопросу")]
+        [SerializeField] private List<MotivationAnswer> _motivationAnswers = new List<MotivationAnswer>();
+
         public string Id => _id;
 
         public string NameKey => _nameKey;
@@ -40,5 +43,7 @@ namespace MonstrInvest.Core
         public IReadOnlyList<string> NeutralAnswerKeys => _neutralAnswerKeys;
 
         public IReadOnlyList<ResumeField> CheckedFields => _checkedFields;
+
+        public IReadOnlyList<MotivationAnswer> MotivationAnswers => _motivationAnswers;
     }
 }

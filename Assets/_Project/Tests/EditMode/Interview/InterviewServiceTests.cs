@@ -289,5 +289,42 @@ namespace MonstrInvest.Tests
 
             Assert.Throws<InvalidOperationException>(() => _service.SetMark(CandidateA, "question_skills", PlayerMark.Plus));
         }
+
+        [Test]
+        public void TrySpendSlots_WhenEnough_SpendsWithoutNote()
+        {
+            StartDefaultRound();
+            int before = _service.Round.SlotsLeft;
+
+            Assert.IsTrue(_service.TrySpendSlots(1));
+
+            Assert.AreEqual(before - 1, _service.Round.SlotsLeft);
+            Assert.IsEmpty(_service.Round.Notes);
+        }
+
+        [Test]
+        public void TrySpendSlots_WhenNotEnough_ReturnsFalseAndKeepsSlots()
+        {
+            StartDefaultRound();
+            int before = _service.Round.SlotsLeft;
+
+            Assert.IsFalse(_service.TrySpendSlots(before + 1));
+
+            Assert.AreEqual(before, _service.Round.SlotsLeft);
+        }
+
+        [Test]
+        public void TrySpendSlots_WhenCountBelowOne_Throws()
+        {
+            StartDefaultRound();
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _service.TrySpendSlots(0));
+        }
+
+        [Test]
+        public void TrySpendSlots_WhenNoRound_Throws()
+        {
+            Assert.Throws<InvalidOperationException>(() => _service.TrySpendSlots(1));
+        }
     }
 }

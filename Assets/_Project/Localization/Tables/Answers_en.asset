@@ -102,6 +102,86 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1065505992975057049
+  - m_Id: 9107433057148928
+    m_Localized: 'I''m asking for {salary}, but there''s some slack in it. I won''t go below {minSalary}: I count every coin.'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731840
+    m_Localized: 'Let''s be direct: {minSalary} and we have a deal. But if someone else pays more, I''ll go there.'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731841
+    m_Localized: The resume says {salary}, but being paid on time matters more. {minSalary} every month and I sleep well.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731842
+    m_Localized: '{minSalary} is enough. As long as the company doesn''t close in a week.'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731843
+    m_Localized: I can start at {minSalary}. But in six months we talk about a promotion.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731844
+    m_Localized: '{minSalary} works for a start. So who''s in charge here, and when are they leaving?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731845
+    m_Localized: Well, {salary}... Okay, {minSalary}. Honestly, I'd take anything.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731846
+    m_Localized: I'll take {minSalary}. I'm being evicted from my crypt.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731847
+    m_Localized: '{salary}. It says so right there. Why, are the others asking for less?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731848
+    m_Localized: '{salary}, and not a coin less! Well... almost. Money comes first for me.'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731849
+    m_Localized: '{salary}. I''ve always been paid... well, usually. What matters is no delays, right?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731850
+    m_Localized: Uh, {salary}. This is long-term, yes? I need long-term.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731851
+    m_Localized: '{salary}. That''s low for my level, really. By the way, when is the first promotion?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731852
+    m_Localized: '{salary}, that''s a rate to grow into. You do see the potential? You see it?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731853
+    m_Localized: '{salary}? I mean yes, {salary}. Are you deciding already? Can I start today?'
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
+  - m_Id: 9107433069731854
+    m_Localized: It says {salary}... I'm not haggling, the resume is. But I really need this job.
+    m_Metadata:
+      m_Items:
+      - rid: 1065505992975057049
   references:
     version: 2
     RefIds:
@@ -121,3 +201,19 @@ MonoBehaviour:
         - id: 470630741827584
         - id: 470676036116480
         - id: 470673725054976
+        - id: 9107433057148928
+        - id: 9107433069731840
+        - id: 9107433069731841
+        - id: 9107433069731842
+        - id: 9107433069731843
+        - id: 9107433069731844
+        - id: 9107433069731845
+        - id: 9107433069731846
+        - id: 9107433069731847
+        - id: 9107433069731848
+        - id: 9107433069731849
+        - id: 9107433069731850
+        - id: 9107433069731851
+        - id: 9107433069731852
+        - id: 9107433069731853
+        - id: 9107433069731854

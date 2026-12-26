@@ -148,6 +148,181 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5431927638633742441
+  - m_Id: 9435982544756736
+    m_Localized: Boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116864
+    m_Localized: 'Month {month}: briefing'
+    m_Metadata:
+      m_Items:
+      - rid: 5431927638633742441
+  - m_Id: 9435982574116865
+    m_Localized: 'Welcome to HR! The rules are simple: sales sells, the warehouse ships, and we only get paid for what reaches the customer. Find me some people. Or whatever you can find.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116866
+    m_Localized: New month, new targets. You have the money, so I don't take excuses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116867
+    m_Localized: Goals this month
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116868
+    m_Localized: Orders to sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116869
+    m_Localized: Orders to ship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116870
+    m_Localized: Money, coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116871
+    m_Localized: Budget from the boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116872
+    m_Localized: Cash on hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116873
+    m_Localized: Open positions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116874
+    m_Localized: All positions are filled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116875
+    m_Localized: Start the month
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116876
+    m_Localized: 'Month {month}: report'
+    m_Metadata:
+      m_Items:
+      - rid: 5431927638633742441
+  - m_Id: 9435982574116877
+    m_Localized: Targets met, cash intact. I don't even know who to yell at.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116878
+    m_Localized: We have the money, but where are my targets? Where, I ask you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116879
+    m_Localized: We're in the red. One more report like this in a row and we shut down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116880
+    m_Localized: In the red twice in a row. Lights off, the company is closed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116881
+    m_Localized: I don't trust you anymore. Pack your things, you're fired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116882
+    m_Localized: Targets and results
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116883
+    m_Localized: Target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116884
+    m_Localized: Result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116885
+    m_Localized: Sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116886
+    m_Localized: Shipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116887
+    m_Localized: Orders paid for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116888
+    m_Localized: Met
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116889
+    m_Localized: Missed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116890
+    m_Localized: Money, coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116891
+    m_Localized: Cash before settlement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116892
+    m_Localized: Revenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116893
+    m_Localized: Salaries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116894
+    m_Localized: Rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116895
+    m_Localized: Month result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116896
+    m_Localized: Cash after settlement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116897
+    m_Localized: Company, out of 100
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116898
+    m_Localized: Morale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116899
+    m_Localized: Employer reputation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116900
+    m_Localized: Boss's trust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116901
+    m_Localized: Go to the briefing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116902
+    m_Localized: End the game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446115685425152
+    m_Localized: up to {salary}
+    m_Metadata:
+      m_Items:
+      - rid: 5431927638633742441
+  - m_Id: 9446115698008064
+    m_Localized: Nervous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446115698008065
+    m_Localized: Pleased
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -161,3 +336,6 @@ MonoBehaviour:
         - id: 338211841761280
         - id: 4826909329317888
         - id: 4826814336720896
+        - id: 9435982574116864
+        - id: 9435982574116876
+        - id: 9446115685425152

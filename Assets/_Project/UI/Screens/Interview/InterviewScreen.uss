@@ -154,6 +154,19 @@
     white-space: normal;
 }
 
+.interview__note-reaction {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-small);
+}
+
+.interview__note-reaction--nervous {
+    color: var(--color-bad);
+}
+
+.interview__note-reaction--pleased {
+    color: var(--color-good);
+}
+
 .interview__note-marks {
     flex-direction: row;
 }

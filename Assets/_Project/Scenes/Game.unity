@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &17377288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 17377289}
+  - component: {fileID: 17377290}
+  m_Layer: 0
+  m_Name: BriefingScreen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &17377289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17377288}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1413825846}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &17377290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17377288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ad884c573a53414187bca667b26bfbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MonstrInvest.Game::MonstrInvest.Game.BriefingScreen
+  _layout: {fileID: 9197481963319205126, guid: 2423305d2e388f449b6e9aad21476158, type: 3}
 --- !u!1 &172646243
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,6 +428,8 @@ MonoBehaviour:
   _panelRenderer: {fileID: 1178587330}
   _screens:
   - {fileID: 1987966295}
+  - {fileID: 17377290}
+  - {fileID: 1605513024}
 --- !u!1931382934 &1178587330
 PanelRenderer:
   m_ObjectHideFlags: 0
@@ -489,6 +536,8 @@ MonoBehaviour:
   _router: {fileID: 1178587329}
   _settingsApplier: {fileID: 1181816325}
   _interviewScreen: {fileID: 1987966295}
+  _briefingScreen: {fileID: 17377290}
+  _monthReportScreen: {fileID: 1605513024}
   _questionTypes:
   - {fileID: 11400000, guid: aecdac35518b09246b6336e801593a37, type: 2}
   - {fileID: 11400000, guid: 0447b8b5e8b9bf644921c3abac93bc88, type: 2}
@@ -508,7 +557,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7afa715bd8201d4aad0f68024aa0921, type: 2}
   - {fileID: 11400000, guid: 7b89e549c1d4d6d42afc5bd3d8d2c1c9, type: 2}
   - {fileID: 11400000, guid: 0e862d76c2039b64c820051d9d60710b, type: 2}
-  _vacancy: {fileID: 11400000, guid: e760d28c2dc42fd499087380fdb57d7a, type: 2}
+  _vacancies:
+  - {fileID: 11400000, guid: e760d28c2dc42fd499087380fdb57d7a, type: 2}
+  - {fileID: 11400000, guid: 88157031e4b62d746aaf6c032125e9a4, type: 2}
+  - {fileID: 11400000, guid: fc398915ef3c6524390501ef5046e811, type: 2}
 --- !u!114 &1181816325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,8 +603,55 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1987966296}
+  - {fileID: 17377289}
+  - {fileID: 1605513023}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1605513022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605513023}
+  - component: {fileID: 1605513024}
+  m_Layer: 0
+  m_Name: MonthReportScreen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1605513023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605513022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1413825846}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1605513024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605513022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664faea0b8e1672418335584c9494adb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MonstrInvest.Game::MonstrInvest.Game.MonthReportScreen
+  _layout: {fileID: 9197481963319205126, guid: b95431800c792ce47ac0cce08cd258a3, type: 3}
 --- !u!1 &1987966294
 GameObject:
   m_ObjectHideFlags: 0

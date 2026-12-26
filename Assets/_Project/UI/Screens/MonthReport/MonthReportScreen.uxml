@@ -1,0 +1,93 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/_Project/UI/Components/BossLine.uss" />
+    <Style src="/Assets/_Project/UI/Components/InfoCard.uss" />
+    <Style src="/Assets/_Project/UI/Screens/MonthReport/MonthReportScreen.uss" />
+    <ui:VisualElement name="Root" class="screen month-report">
+        <ui:Label name="TitleLabel" class="screen__title" />
+
+        <ui:VisualElement class="boss-line">
+            <ui:VisualElement name="BossPortrait" class="boss-line__portrait" />
+            <ui:VisualElement class="boss-line__bubble">
+                <ui:Label name="BossNameLabel" class="boss-line__name" />
+                <ui:Label name="BossLineLabel" class="boss-line__text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="month-report__columns">
+            <ui:VisualElement class="month-report__column">
+                <ui:VisualElement class="info-card">
+                    <ui:Label name="PlanTitleLabel" class="info-card__title" />
+                    <ui:VisualElement class="info-card__row month-report__header">
+                        <ui:Label class="info-card__caption" />
+                        <ui:Label name="PlanColumnLabel" class="month-report__column-title month-report__number" />
+                        <ui:Label name="FactColumnLabel" class="month-report__column-title month-report__number" />
+                        <ui:VisualElement class="month-report__status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="info-card__row">
+                        <ui:Label name="SalesCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="SalesPlanLabel" class="info-card__value month-report__number" />
+                        <ui:Label name="SalesFactLabel" class="info-card__value month-report__number" />
+                        <ui:Label name="SalesStatusLabel" class="info-card__value month-report__status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="info-card__row">
+                        <ui:Label name="ShipmentCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="ShipmentPlanLabel" class="info-card__value month-report__number" />
+                        <ui:Label name="ShipmentFactLabel" class="info-card__value month-report__number" />
+                        <ui:Label name="ShipmentStatusLabel" class="info-card__value month-report__status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="info-card__row info-card__row--total">
+                        <ui:Label name="DeliveredCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="DeliveredValueLabel" class="info-card__value month-report__number" />
+                        <ui:VisualElement class="month-report__status" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="info-card month-report__metrics">
+                    <ui:Label name="MetricsTitleLabel" class="info-card__title" />
+                    <ui:VisualElement class="info-card__row">
+                        <ui:Label name="MoraleCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="MoraleValueLabel" class="info-card__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="info-card__row">
+                        <ui:Label name="ReputationCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="ReputationValueLabel" class="info-card__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="info-card__row">
+                        <ui:Label name="BossTrustCaptionLabel" class="info-card__caption" />
+                        <ui:Label name="BossTrustValueLabel" class="info-card__value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="info-card month-report__money">
+                <ui:Label name="MoneyTitleLabel" class="info-card__title" />
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="CashBeforeCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="CashBeforeValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="RevenueCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="RevenueValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="SalariesCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="SalariesValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="RentCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="RentValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row info-card__row--total">
+                    <ui:Label name="NetCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="NetValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="CashAfterCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="CashAfterValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="ContinueButton" class="button month-report__continue" />
+    </ui:VisualElement>
+</ui:UXML>

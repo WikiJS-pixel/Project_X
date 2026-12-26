@@ -34,6 +34,9 @@ namespace MonstrInvest.Game
         private const string NotebookTitleKey = "ui.interview.notebook_title";
         private const string NotebookEmptyKey = "ui.interview.notebook_empty";
 
+        private const string ReactionNervousKey = "ui.interview.reaction_nervous";
+        private const string ReactionPleasedKey = "ui.interview.reaction_pleased";
+
         private const string ButtonClass = "button";
         private const string TabClass = "interview__tab";
         private const string TabSelectedClass = "interview__tab--selected";
@@ -44,6 +47,9 @@ namespace MonstrInvest.Game
         private const string NoteClass = "interview__note";
         private const string NoteQuestionClass = "interview__note-question";
         private const string NoteAnswerClass = "interview__note-answer";
+        private const string NoteReactionClass = "interview__note-reaction";
+        private const string NoteReactionNervousClass = "interview__note-reaction--nervous";
+        private const string NoteReactionPleasedClass = "interview__note-reaction--pleased";
         private const string NoteMarksClass = "interview__note-marks";
         private const string MarkClass = "interview__mark";
         private const string MarkSelectedClass = "interview__mark--selected";
@@ -377,9 +383,27 @@ namespace MonstrInvest.Game
 
             row.Add(questionLabel);
             row.Add(answerLabel);
+
+            if (note.Reaction != Reaction.Calm)
+            {
+                row.Add(BuildReactionLabel(note.Reaction));
+            }
+
             row.Add(marks);
 
             return row;
+        }
+
+        // Реакцию записываем словами: портрет показывает её только у последнего ответа.
+        private static Label BuildReactionLabel(Reaction reaction)
+        {
+            bool isNervous = reaction == Reaction.Nervous;
+
+            var label = new Label();
+            label.AddToClassList(NoteReactionClass);
+            label.AddToClassList(isNervous ? NoteReactionNervousClass : NoteReactionPleasedClass);
+            UiText.Bind(label, isNervous ? ReactionNervousKey : ReactionPleasedKey);
+            return label;
         }
 
         private Button BuildMarkButton(NoteEntry note, PlayerMark mark, string symbol)

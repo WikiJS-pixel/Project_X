@@ -16,6 +16,7 @@ namespace MonstrInvest.Game
         private const string LastCompanyArgument = "lastCompany";
         private const string VacancyArgument = "vacancy";
         private const string SalaryArgument = "salary";
+        private const string MinSalaryArgument = "minSalary";
 
         private const string EmptyValue = "—";
 
@@ -65,6 +66,8 @@ namespace MonstrInvest.Game
                     ? new LocalizedArgument(UiText.ContentTable, candidate.LastCompanyKey)
                     : (object)EmptyValue,
                 [SalaryArgument] = candidate.ExpectedSalary,
+                // Только для ответов честного кандидата на зарплатный вопрос (Р-44).
+                [MinSalaryArgument] = candidate.MinSalary,
             };
 
             return new CandidateInterviewAdapter(candidate, species.PlaceholderColor, arguments, resume);

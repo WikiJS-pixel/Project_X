@@ -3,7 +3,7 @@ using System;
 namespace MonstrInvest.Core
 {
     /// <summary>
-    /// Единственный, кто меняет CompanyState: метрики и ход времени.
+    /// Меняет CompanyState: метрики, ход времени, штат, флаги и кулдауны.
     /// Мораль, репутация и доверие босса держатся в диапазоне 0–100, касса может быть отрицательной.
     /// </summary>
     public sealed class CompanyService
@@ -38,6 +38,9 @@ namespace MonstrInvest.Core
 
         /// <summary>Сменился этап компании (новый этап).</summary>
         public event Action<int> StageChanged;
+
+        /// <summary>В штате новый сотрудник. Вызывается, когда он уже в State.Employees.</summary>
+        public event Action<Employee> EmployeeAdded;
 
         /// <summary>Новая компания: первая неделя, стартовые значения метрик.</summary>
         public static CompanyService CreateNew(
@@ -135,6 +138,34 @@ namespace MonstrInvest.Core
             {
                 StageChanged?.Invoke(newStage);
             }
+        }
+
+        /// <summary>
+        /// Принимает сотрудника в штат (Р-33). Один Id и один кандидат — только один раз:
+        /// повтор означает ошибку в вызывающем коде, а не ситуацию в игре.
+        /// </summary>
+        public void AddEmployee(Employee employee)
+        {
+            if (employee == null)
+            {
+                throw new ArgumentNullException(nameof(employee));
+            }
+
+            foreach (Employee existing in State.Employees)
+            {
+                if (existing.Id == employee.Id)
+                {
+                    throw new InvalidOperationException($"Сотрудник {employee.Id} уже в штате.");
+                }
+
+                if (existing.CandidateSnapshot.Id == employee.CandidateSnapshot.Id)
+                {
+                    throw new InvalidOperationException($"Кандидат {employee.CandidateSnapshot.Id} уже нанят как {existing.Id}.");
+                }
+            }
+
+            State.Employees.Add(employee);
+            EmployeeAdded?.Invoke(employee);
         }
 
         public bool HasFlag(string flag)

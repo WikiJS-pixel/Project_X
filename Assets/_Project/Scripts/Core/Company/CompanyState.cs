@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace MonstrInvest.Core
 {
     /// <summary>
-    /// Состояние компании. Меняет его только CompanyService, остальные читают.
-    /// Список сотрудников (Employee, F4) и лог причин (CauseRecord, F5) добавим,
-    /// когда появятся эти типы.
+    /// Состояние компании. Меняет его CompanyService, остальные читают.
+    /// Исключение — планы и счётчики месяца: их ведёт MonthCycleService.
+    /// Лог причин (CauseRecord) добавим с F5.
     /// </summary>
     [Serializable]
     public sealed class CompanyState
@@ -33,6 +33,29 @@ namespace MonstrInvest.Core
 
         /// <summary>Цель отгрузок на текущий месяц.</summary>
         public int ShipmentPlan;
+
+        /// <summary>
+        /// Продано заказов с начала месяца. Дробное: целые заказы считаются только в отчёте.
+        /// Копит MonthCycleService и он же обнуляет после расчёта.
+        /// </summary>
+        public float MonthSoldOrders;
+
+        /// <summary>Отгружено заказов с начала месяца. См. MonthSoldOrders.</summary>
+        public float MonthShippedOrders;
+
+        /// <summary>
+        /// Сколько месячных отчётов подряд закрылись с минусовой кассой.
+        /// Два подряд — поражение (DefeatRules).
+        /// </summary>
+        public int NegativeMonthsInRow;
+
+        /// <summary>Причина поражения. None — игра продолжается.</summary>
+        public DefeatReason Defeat;
+
+        /// <summary>
+        /// Сотрудники в порядке найма. Добавлять только через CompanyService.AddEmployee (Р-33).
+        /// </summary>
+        public List<Employee> Employees = new List<Employee>();
 
         /// <summary>
         /// Установленные флаги. Список, а не HashSet: HashSet Unity не сериализует вовсе

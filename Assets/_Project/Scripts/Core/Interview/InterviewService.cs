@@ -116,6 +116,32 @@ namespace MonstrInvest.Core
             return AskStatus.Ok;
         }
 
+        /// <summary>
+        /// Тратит слоты не на вопрос, а на другое действие раунда: обратная связь при отказе
+        /// стоит один непотраченный слот за кандидата (Р-34). Если слотов не хватает,
+        /// ничего не меняет и возвращает false.
+        /// </summary>
+        public bool TrySpendSlots(int count)
+        {
+            if (count < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(count), count, "Тратить можно хотя бы один слот.");
+            }
+
+            if (Round == null)
+            {
+                throw new InvalidOperationException("Раунд не начат.");
+            }
+
+            if (Round.SlotsLeft < count)
+            {
+                return false;
+            }
+
+            Round.SlotsLeft -= count;
+            return true;
+        }
+
         /// <summary>Ставит флажок на запись блокнота. Повторная установка того же флажка ничего не меняет.</summary>
         public void SetMark(string candidateId, string questionTypeId, PlayerMark mark)
         {

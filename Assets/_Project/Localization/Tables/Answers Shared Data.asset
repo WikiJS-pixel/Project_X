@@ -87,6 +87,70 @@ MonoBehaviour:
     m_Key: answer.technophobe.skills.01
     m_Metadata:
       m_Items: []
+  - m_Id: 9107433057148928
+    m_Key: answer.motivation_money.salary.honest_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731840
+    m_Key: answer.motivation_money.salary.honest_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731841
+    m_Key: answer.motivation_stability.salary.honest_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731842
+    m_Key: answer.motivation_stability.salary.honest_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731843
+    m_Key: answer.motivation_career.salary.honest_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731844
+    m_Key: answer.motivation_career.salary.honest_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731845
+    m_Key: answer.motivation_just_need_job.salary.honest_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731846
+    m_Key: answer.motivation_just_need_job.salary.honest_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731847
+    m_Key: answer.motivation_money.salary.lying_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731848
+    m_Key: answer.motivation_money.salary.lying_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731849
+    m_Key: answer.motivation_stability.salary.lying_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731850
+    m_Key: answer.motivation_stability.salary.lying_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731851
+    m_Key: answer.motivation_career.salary.lying_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731852
+    m_Key: answer.motivation_career.salary.lying_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731853
+    m_Key: answer.motivation_just_need_job.salary.lying_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9107433069731854
+    m_Key: answer.motivation_just_need_job.salary.lying_02
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

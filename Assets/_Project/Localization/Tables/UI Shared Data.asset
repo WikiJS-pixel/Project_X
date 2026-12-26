@@ -139,6 +139,178 @@ MonoBehaviour:
     m_Key: ui.resume.salary_value
     m_Metadata:
       m_Items: []
+  - m_Id: 9435982544756736
+    m_Key: ui.boss.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116864
+    m_Key: ui.briefing.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116865
+    m_Key: ui.briefing.boss_first_month
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116866
+    m_Key: ui.briefing.boss_next_month
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116867
+    m_Key: ui.briefing.goals_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116868
+    m_Key: ui.briefing.sales_plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116869
+    m_Key: ui.briefing.shipment_plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116870
+    m_Key: ui.briefing.money_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116871
+    m_Key: ui.briefing.budget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116872
+    m_Key: ui.briefing.cash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116873
+    m_Key: ui.briefing.vacancies_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116874
+    m_Key: ui.briefing.no_vacancies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116875
+    m_Key: ui.briefing.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116876
+    m_Key: ui.report.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116877
+    m_Key: ui.report.boss_success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116878
+    m_Key: ui.report.boss_plan_missed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116879
+    m_Key: ui.report.boss_cash_in_minus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116880
+    m_Key: ui.report.boss_defeat_cash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116881
+    m_Key: ui.report.boss_defeat_trust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116882
+    m_Key: ui.report.plan_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116883
+    m_Key: ui.report.plan_column
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116884
+    m_Key: ui.report.fact_column
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116885
+    m_Key: ui.report.sales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116886
+    m_Key: ui.report.shipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116887
+    m_Key: ui.report.delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116888
+    m_Key: ui.report.plan_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116889
+    m_Key: ui.report.plan_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116890
+    m_Key: ui.report.money_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116891
+    m_Key: ui.report.cash_before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116892
+    m_Key: ui.report.revenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116893
+    m_Key: ui.report.salaries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116894
+    m_Key: ui.report.rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116895
+    m_Key: ui.report.net
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116896
+    m_Key: ui.report.cash_after
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116897
+    m_Key: ui.report.metrics_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116898
+    m_Key: ui.report.morale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116899
+    m_Key: ui.report.reputation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116900
+    m_Key: ui.report.boss_trust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116901
+    m_Key: ui.report.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9435982574116902
+    m_Key: ui.report.finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446115685425152
+    m_Key: ui.briefing.salary_ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446115698008064
+    m_Key: ui.interview.reaction_nervous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446115698008065
+    m_Key: ui.interview.reaction_pleased
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

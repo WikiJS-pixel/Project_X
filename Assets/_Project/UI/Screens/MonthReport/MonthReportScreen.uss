@@ -1,0 +1,47 @@
+.month-report__columns {
+    flex-direction: row;
+}
+
+.month-report__column {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin-right: var(--space-3);
+}
+
+.month-report__money {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.month-report__metrics {
+    margin-top: var(--space-3);
+}
+
+.month-report__header {
+    margin-top: 0;
+}
+
+.month-report__column-title {
+    margin-left: var(--space-2);
+    flex-shrink: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
+    -unity-text-align: middle-right;
+}
+
+/* Столбцы чисел и статуса одной ширины во всех строках */
+.month-report__number {
+    width: 90px;
+}
+
+.month-report__status {
+    width: 180px;
+    margin-left: var(--space-2);
+}
+
+.month-report__continue {
+    align-self: flex-end;
+    margin-top: var(--space-3);
+}
