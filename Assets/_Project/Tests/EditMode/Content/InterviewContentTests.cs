@@ -57,7 +57,7 @@ namespace MonstrInvest.Tests
             return entry?.Value;
         }
 
-        // Все ключи ответов: фрагменты сигналов и нейтральные ответы типов вопросов.
+        // Все ключи ответов: фрагменты сигналов, нейтральные ответы и ответы по мотивации.
         private static HashSet<string> CollectAnswerKeys()
         {
             var keys = new HashSet<string>();
@@ -78,6 +78,11 @@ namespace MonstrInvest.Tests
                 foreach (string key in questionType.NeutralAnswerKeys)
                 {
                     keys.Add(key);
+                }
+
+                foreach (MotivationAnswer answer in questionType.MotivationAnswers)
+                {
+                    keys.Add(answer.TextKey);
                 }
             }
 

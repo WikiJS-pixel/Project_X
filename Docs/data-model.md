@@ -11,6 +11,8 @@
 - F3: `UiText` принимает локализуемые подстановки `LocalizedArgument`; строки с `{...}` обязаны быть помечены Smart (разделы 5, 7).
 - F6, часть 3: месячный цикл `MonthCycleService`, `MonthReport`, `MonthGoals`, `MonthGoalsSchedule`, `DefeatRules`, контракт штата `IWorker` / `IWorkforce`; новые поля `CompanyState` (раздел 5, Р-39…Р-42).
 - F4 + F6: штат хранится в `CompanyState.Employees`, добавляет `CompanyService.AddEmployee` (Р-33); `CompanyWorkforce` передаёт его в месячный цикл; `InterviewService.TrySpendSlots` списывает слоты за обратную связь (Р-34) (раздел 5).
+- F6, часть 4: `GameFlow`, экраны `BriefingScreen` (планёрка) и `MonthReportScreen` (отчёт), `OpenVacancies`, `MonthVerdict` (раздел 5, Р-43); общие стили `BossLine.uss`, `InfoCard.uss`; импорт строк из TSV (раздел 7).
+- F3: зарплатный вопрос раскрывает мотивацию и минимум: `MotivationAnswer`, `SalaryEstimator`, `SalaryEstimate` (разделы 4.4, 5, Р-44, Р-45). Потолок зарплаты виден на планёрке, реакция кандидата — в блокноте.
 - `BalanceConfig`: запланировано поле `MonthGoals` (раздел 4.8, Р-40).
 
 ### Изменения в 1.5
@@ -213,6 +215,7 @@ Assets/
 | `RequiresPreviousJob` | `bool` | `true` у звонка на прошлую работу |
 | `NeutralAnswerKeys` | `List<string>` | Ответы, когда ни одна черта не дала своего |
 | `CheckedFields` | `List<ResumeField>` | Какие пункты резюме проверяет вопрос. Кандидат лжёт в ответе, если приукрасил хотя бы один из них (Р-28). Пустой список — на этом вопросе ложь не проявляется |
+| `MotivationAnswers` | `List<MotivationAnswer>` | Ответы по мотивации: `Motivation`, `Honesty`, `TextKey`, `Reaction`. Если подходящий есть, он важнее ответов по чертам. Заполнен только у `question_salary` (Р-44) |
 
 Раскладка `CheckedFields`: `question_skills` — `Experience`, `Education`; `question_practical` — `Experience`; `question_reference_call` — `PreviousJobs`; `question_salary` — `Salary`; `question_situational` и `question_personal` — пусто. Каждый пункт `ResumeField` должен проверять хотя бы один тип вопроса (есть тест).
 
@@ -314,7 +317,8 @@ Assets/
 - `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`.
 - `HonestyFilter` (`Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
 - `CandidateSignalContexts` (`Core/Interview/`) — собирает `CandidateSignalContext` из `Candidate` и типа вопроса: `IsLying` = приукрашен хотя бы один пункт из `CheckedFields` (Р-28).
-- `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority`; среди равных выбирает отдельный `SeededRandom` на каждый вопрос (seed = `StableHash(seed, кандидат, тип вопроса)`), поэтому ответ не зависит от порядка вопросов, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`; если нейтральных ответов нет, бросает исключение (ошибка контента).
+- `SalaryEstimator` (`Core/Interview/`) — что игрок знает о минимуме кандидата: диапазон `SalaryEstimate` по цифре из резюме; после зарплатного вопроса — точная сумма у честного, суженный диапазон у завысившего (Р-45). Проценты совпадают с `CandidateGenerator`, за этим следит тест.
+- `SignalAnswerSource` (`Core/Interview/`) — сначала ищет ответ по мотивации (`MotivationAnswers`), затем подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority`; среди равных выбирает отдельный `SeededRandom` на каждый вопрос (seed = `StableHash(seed, кандидат, тип вопроса)`), поэтому ответ не зависит от порядка вопросов, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`; если нейтральных ответов нет, бросает исключение (ошибка контента).
 - `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета, данные карточки `Resume` (`ResumeData`) и аргументы подстановок для локализации).
 - `InterviewCandidateFactory` (`Game/Screens/Interview/`) — собирает `CandidateInterviewAdapter` из `Candidate`, вида и вакансии.
 - `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана. Аргумент `LocalizedArgument(таблица, ключ)` подставляется переводом и обновляется при смене языка, остальные значения — как есть.
@@ -333,10 +337,17 @@ Assets/
   - `MonthStarted`: планы месяца записываются в `CompanyState`, бюджет начисляется в кассу (Р-40).
 - Исключение из правила о владельце: накопленные заказы, планы, `NegativeMonthsInRow` и `Defeat` в `CompanyState` пишет `MonthCycleService`. Метрики он меняет только через `CompanyService.Change`.
 - `MonthGoals`, `MonthGoalsSchedule` (`Core/Economy/`) — планы и бюджет по месяцам.
-- `MonthReport` (`Core/Economy/`) — план и факт, `MonthSettlement`, касса до и после расчёта, метрики на конец месяца.
+- `MonthReport` (`Core/Economy/`) — план и факт, `MonthSettlement`, касса до и после расчёта, метрики на конец месяца, `Defeat` (если месяц стал последним) и `Verdict` (`MonthVerdict`: `Success`, `PlanMissed`, `CashInMinus`, `Defeat`) — от него зависит реплика босса.
+- `OpenVacancies` (`Core/Company/`) — открытые должности: доступны на этапе компании и никем не заняты (Р-43).
 - `DefeatReason` (`None`, `NegativeCashMonths`, `BossTrustLost`), `DefeatRules` (`Core/Economy/`) — условия поражения из GDD, раздел 10. Доверие босса = 0 завершает игру сразу, не дожидаясь отчёта (Р-41). После поражения цикл ничего не считает.
 - `IWorker` (`Vacancy`, `Traits`, `Salary`) и `IWorkforce` (`Members`) (`Core/Economy/`) — штат глазами экономики: определения вместо `Id`. Состав читается в конце каждой недели: нанятый на неделе N даёт выпуск уже за неделю N. Зарплата списывается за полный месяц всем, кто в штате на момент расчёта (Р-42).
 - `CompanyWorkforce` (`Core/Economy/`) — реализация `IWorkforce` поверх `CompanyState.Employees`: находит должность и черты по `Id` в переданных списках определений (позже — через `ContentDatabase`). Неизвестный `Id` — исключение (ошибка контента).
+
+### Ход игры и экраны месяца (F6)
+- `GameFlow` (`Game/Flow/`) — единственный, кто переключает экраны в сцене `Game`. Сейчас: планёрка → собеседование → отчёт → планёрка. Экраны сообщают о кнопках событиями и о следующем экране не знают. `GameLost` вызывается после того, как игрок прочёл отчёт, или сразу, если доверие босса кончилось посреди недели.
+- `BriefingScreen` (данные — `BriefingData`) и `MonthReportScreen` (данные — `MonthReport`). Данные передаёт `GameFlow` до показа.
+- `UiNumbers` (`Game/Components/`) — единый вид чисел на экранах: разряды и знак.
+- `PrototypeBalance` (`Game/Bootstrap/`) — **временные** числа экономики, до переноса в `BalanceConfig` (Р-23).
 
 ### Оффер, найм и отказы (F4)
 - `OfferTier` (`BelowMin`, `AroundMin`, `AboveExpected`) и `RejectionKind` (`Template`, `Silence`, `Feedback`) (`Core/Offer/`): порядок значений фиксирован, по нему `BalanceConfig` хранит массивы.
@@ -369,9 +380,10 @@ Assets/
   - `answer.conflict.personal.01`
   - `event.zombie_lunch.choice.02`
   - `ui.interview.ask_button`
-- Подстановки в тексте — именованные: `{name}`, `{species}`, `{lastCompany}`, `{vacancy}`, `{salary}`.
+- Подстановки в тексте — именованные: `{name}`, `{species}`, `{lastCompany}`, `{vacancy}`, `{salary}` (цифра из резюме), `{minSalary}` (настоящий минимум, только в честных ответах на зарплатный вопрос).
 - Строка с подстановкой `{...}` помечается **Smart** в обоих языках, иначе игра упадёт с `FormatException` (проверяет `LocalizationFormatTests`).
 - Ключи в ассетах видов и вакансий должны быть в таблице `Content` на обоих языках (проверяет `ContentKeysExistTests`).
+- Новые строки удобно добавлять файлом: меню `MonstrInvest → Localization → Import TSV into …`, формат «ключ, русский, английский» через Tab. Готовые переводы импорт не меняет, Smart ставит сам. Файлы лежат в `Docs/Localization/`.
 - Пишем сначала по-русски, английский добавляем вторым проходом (решение Р-8). Пустой перевод перед релизом — ошибка.
 - **В UXML текста нет вообще.** Строки привязываются к элементам в коде: `UiText.Bind(element, key)` в методе `OnBind()` экрана. Ключ — константа в контроллере экрана: `private const string TitleKey = "ui.settings.title";`.
 - `UiText` (`Game/Components/`) при смене языка сам обновляет все привязанные строки. Привязки экрана снимаются в `OnHidden()`.

@@ -1,0 +1,40 @@
+ui.boss.name	Босс	Boss
+ui.briefing.title	Месяц {month}: планёрка	Month {month}: briefing
+ui.briefing.boss_first_month	Добро пожаловать в отдел кадров! Правила простые: продавцы продают, склад отгружает, а платят нам только за то, что доехало до клиента. Найди людей. Ну, или кого найдёшь.	Welcome to HR! The rules are simple: sales sells, the warehouse ships, and we only get paid for what reaches the customer. Find me some people. Or whatever you can find.
+ui.briefing.boss_next_month	Новый месяц, новые планы. Деньги я дал, оправданий не принимаю.	New month, new targets. You have the money, so I don't take excuses.
+ui.briefing.goals_title	Цели месяца	Goals this month
+ui.briefing.sales_plan	Продать заказов	Orders to sell
+ui.briefing.shipment_plan	Отгрузить заказов	Orders to ship
+ui.briefing.money_title	Деньги, монет	Money, coins
+ui.briefing.budget	Бюджет от босса	Budget from the boss
+ui.briefing.cash	В кассе сейчас	Cash on hand
+ui.briefing.vacancies_title	Открытые вакансии	Open positions
+ui.briefing.no_vacancies	Все места заняты	All positions are filled
+ui.briefing.start	Начать месяц	Start the month
+ui.report.title	Месяц {month}: отчёт	Month {month}: report
+ui.report.boss_success	Планы выполнены, касса цела. Я даже не знаю, на кого накричать.	Targets met, cash intact. I don't even know who to yell at.
+ui.report.boss_plan_missed	Деньги есть, а план где? План, спрашиваю, где?	We have the money, but where are my targets? Where, I ask you?
+ui.report.boss_cash_in_minus	Касса в минусе. Ещё один такой отчёт подряд, и мы закрываемся.	We're in the red. One more report like this in a row and we shut down.
+ui.report.boss_defeat_cash	Второй минус подряд. Гасим свет, компания закрыта.	In the red twice in a row. Lights off, the company is closed.
+ui.report.boss_defeat_trust	Я больше тебе не доверяю. Собирай вещи, ты уволен.	I don't trust you anymore. Pack your things, you're fired.
+ui.report.plan_title	План и факт	Targets and results
+ui.report.plan_column	План	Target
+ui.report.fact_column	Факт	Result
+ui.report.sales	Продано	Sold
+ui.report.shipment	Отгружено	Shipped
+ui.report.delivered	Оплачено заказов	Orders paid for
+ui.report.plan_done	Выполнен	Met
+ui.report.plan_failed	Не выполнен	Missed
+ui.report.money_title	Деньги, монет	Money, coins
+ui.report.cash_before	Касса до расчёта	Cash before settlement
+ui.report.revenue	Выручка	Revenue
+ui.report.salaries	Зарплаты	Salaries
+ui.report.rent	Аренда	Rent
+ui.report.net	Итог месяца	Month result
+ui.report.cash_after	Касса после расчёта	Cash after settlement
+ui.report.metrics_title	Компания, из 100	Company, out of 100
+ui.report.morale	Мораль	Morale
+ui.report.reputation	Репутация работодателя	Employer reputation
+ui.report.boss_trust	Доверие босса	Boss's trust
+ui.report.continue	К планёрке	Go to the briefing
+ui.report.finish	Закончить игру	End the game

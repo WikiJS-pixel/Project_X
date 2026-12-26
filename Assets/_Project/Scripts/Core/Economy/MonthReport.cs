@@ -16,7 +16,8 @@ namespace MonstrInvest.Core
             int morale,
             int reputation,
             int bossTrust,
-            int negativeMonthsInRow)
+            int negativeMonthsInRow,
+            DefeatReason defeat = DefeatReason.None)
         {
             Month = month;
             SalesPlan = salesPlan;
@@ -28,6 +29,7 @@ namespace MonstrInvest.Core
             Reputation = reputation;
             BossTrust = bossTrust;
             NegativeMonthsInRow = negativeMonthsInRow;
+            Defeat = defeat;
         }
 
         public int Month { get; }
@@ -53,11 +55,32 @@ namespace MonstrInvest.Core
         /// <summary>Сколько отчётов подряд закрылись с минусовой кассой, включая этот.</summary>
         public int NegativeMonthsInRow { get; }
 
+        /// <summary>Причина поражения, если этот месяц стал последним.</summary>
+        public DefeatReason Defeat { get; }
+
         public bool SalesPlanDone => Settlement.SoldOrders >= SalesPlan;
 
         public bool ShipmentPlanDone => Settlement.ShippedOrders >= ShipmentPlan;
 
         /// <summary>Главная цель среза: закрыть месяц без минуса.</summary>
         public bool CashInMinus => CashAfter < 0;
+
+        public MonthVerdict Verdict
+        {
+            get
+            {
+                if (Defeat != DefeatReason.None)
+                {
+                    return MonthVerdict.Defeat;
+                }
+
+                if (CashInMinus)
+                {
+                    return MonthVerdict.CashInMinus;
+                }
+
+                return SalesPlanDone && ShipmentPlanDone ? MonthVerdict.Success : MonthVerdict.PlanMissed;
+            }
+        }
     }
 }

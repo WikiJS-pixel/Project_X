@@ -19,3 +19,68 @@ MonoBehaviour:
   _neutralAnswerKeys:
   - answer.neutral.salary.01
   _checkedFields: 03000000i
+  _motivationAnswers:
+  - _motivation: 0
+    _honesty: 2
+    _textKey: answer.motivation_money.salary.honest_01
+    _reaction: 0
+  - _motivation: 0
+    _honesty: 2
+    _textKey: answer.motivation_money.salary.honest_02
+    _reaction: 0
+  - _motivation: 0
+    _honesty: 1
+    _textKey: answer.motivation_money.salary.lying_01
+    _reaction: 1
+  - _motivation: 0
+    _honesty: 1
+    _textKey: answer.motivation_money.salary.lying_02
+    _reaction: 1
+  - _motivation: 1
+    _honesty: 2
+    _textKey: answer.motivation_stability.salary.honest_01
+    _reaction: 0
+  - _motivation: 1
+    _honesty: 2
+    _textKey: answer.motivation_stability.salary.honest_02
+    _reaction: 0
+  - _motivation: 1
+    _honesty: 1
+    _textKey: answer.motivation_stability.salary.lying_01
+    _reaction: 1
+  - _motivation: 1
+    _honesty: 1
+    _textKey: answer.motivation_stability.salary.lying_02
+    _reaction: 1
+  - _motivation: 2
+    _honesty: 2
+    _textKey: answer.motivation_career.salary.honest_01
+    _reaction: 0
+  - _motivation: 2
+    _honesty: 2
+    _textKey: answer.motivation_career.salary.honest_02
+    _reaction: 0
+  - _motivation: 2
+    _honesty: 1
+    _textKey: answer.motivation_career.salary.lying_01
+    _reaction: 1
+  - _motivation: 2
+    _honesty: 1
+    _textKey: answer.motivation_career.salary.lying_02
+    _reaction: 1
+  - _motivation: 3
+    _honesty: 2
+    _textKey: answer.motivation_just_need_job.salary.honest_01
+    _reaction: 0
+  - _motivation: 3
+    _honesty: 2
+    _textKey: answer.motivation_just_need_job.salary.honest_02
+    _reaction: 0
+  - _motivation: 3
+    _honesty: 1
+    _textKey: answer.motivation_just_need_job.salary.lying_01
+    _reaction: 1
+  - _motivation: 3
+    _honesty: 1
+    _textKey: answer.motivation_just_need_job.salary.lying_02
+    _reaction: 1

@@ -32,7 +32,7 @@ namespace MonstrInvest.Core
                 }
             }
 
-            return new CandidateSignalContext(candidate.TraitIds, isLying);
+            return new CandidateSignalContext(candidate.TraitIds, isLying, candidate.Motivation);
         }
     }
 }

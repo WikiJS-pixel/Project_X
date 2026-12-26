@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/_Project/UI/Components/BossLine.uss" />
+    <Style src="/Assets/_Project/UI/Components/InfoCard.uss" />
+    <Style src="/Assets/_Project/UI/Screens/Briefing/BriefingScreen.uss" />
+    <ui:VisualElement name="Root" class="screen briefing">
+        <ui:Label name="TitleLabel" class="screen__title" />
+
+        <ui:VisualElement class="boss-line">
+            <ui:VisualElement name="BossPortrait" class="boss-line__portrait" />
+            <ui:VisualElement class="boss-line__bubble">
+                <ui:Label name="BossNameLabel" class="boss-line__name" />
+                <ui:Label name="BossLineLabel" class="boss-line__text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="briefing__cards">
+            <ui:VisualElement class="info-card briefing__card">
+                <ui:Label name="GoalsTitleLabel" class="info-card__title" />
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="SalesPlanCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="SalesPlanValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="ShipmentPlanCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="ShipmentPlanValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="info-card briefing__card">
+                <ui:Label name="MoneyTitleLabel" class="info-card__title" />
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="BudgetCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="BudgetValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="info-card__row">
+                    <ui:Label name="CashCaptionLabel" class="info-card__caption" />
+                    <ui:Label name="CashValueLabel" class="info-card__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="info-card briefing__card briefing__card--last">
+                <ui:Label name="VacanciesTitleLabel" class="info-card__title" />
+                <ui:VisualElement name="VacancyList" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="StartButton" class="button briefing__start" />
+    </ui:VisualElement>
+</ui:UXML>

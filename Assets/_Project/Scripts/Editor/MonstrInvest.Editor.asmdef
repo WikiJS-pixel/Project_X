@@ -3,7 +3,9 @@
     "rootNamespace": "MonstrInvest.Editor",
     "references": [
         "MonstrInvest.Core",
-        "MonstrInvest.Game"
+        "MonstrInvest.Game",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
     ],
     "includePlatforms": [
         "Editor"

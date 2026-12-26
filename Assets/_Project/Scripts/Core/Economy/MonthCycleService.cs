@@ -6,7 +6,8 @@ namespace MonstrInvest.Core
     /// <summary>
     /// Месячный цикл: копит выпуск по неделям, в конце месяца считает деньги и выдаёт отчёт,
     /// в начале месяца выдаёт цели и бюджет, после каждого расчёта проверяет поражение.
-    /// Сам состояние не хранит — всё лежит в CompanyState и меняется через CompanyService.
+    /// Сам состояние не хранит: оно в CompanyState. Метрики меняет через CompanyService,
+    /// планы и счётчики месяца пишет сам.
     ///
     /// Порядок внутри недели: сначала выпуск по текущей морали, потом мораль меняется от черт.
     /// То есть неделя отрабатывается с той моралью, с которой началась.
@@ -59,7 +60,7 @@ namespace MonstrInvest.Core
         /// <summary>Месяц закрыт: готов отчёт. Это данные для экрана отчёта.</summary>
         public event Action<MonthReport> MonthReported;
 
-        /// <summary>Игра проиграна. После этого цикл больше ничего не считает.</summary>
+        /// <summary>Игра проиграна. Если это решил отчёт, вызывается после MonthReported. Дальше цикл ничего не считает.</summary>
         public event Action<DefeatReason> Defeated;
 
         public CompanyState State => _company.State;
@@ -197,6 +198,14 @@ namespace MonstrInvest.Core
             State.MonthSoldOrders = 0f;
             State.MonthShippedOrders = 0f;
 
+            // Поражение решаем до отчёта, чтобы экран сразу знал, что месяц последний.
+            bool wasDefeated = IsDefeated;
+
+            if (!wasDefeated)
+            {
+                State.Defeat = DefeatRules.Evaluate(State, _negativeMonthsLimit);
+            }
+
             var report = new MonthReport(
                 month,
                 State.SalesPlan,
@@ -207,12 +216,16 @@ namespace MonstrInvest.Core
                 State.Morale,
                 State.Reputation,
                 State.BossTrust,
-                State.NegativeMonthsInRow);
+                State.NegativeMonthsInRow,
+                State.Defeat);
 
             LastReport = report;
             MonthReported?.Invoke(report);
 
-            CheckDefeat();
+            if (!wasDefeated && report.Defeat != DefeatReason.None)
+            {
+                Defeated?.Invoke(report.Defeat);
+            }
         }
 
         private void PlanMonth(int month)

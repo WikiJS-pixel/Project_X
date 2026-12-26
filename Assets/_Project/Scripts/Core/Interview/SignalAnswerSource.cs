@@ -4,7 +4,8 @@ using System.Collections.Generic;
 namespace MonstrInvest.Core
 {
     /// <summary>
-    /// Источник ответов собеседования на базе TraitSignalsDefinition с откатом на нейтральные ответы.
+    /// Источник ответов собеседования. Порядок: ответ по мотивации (если он есть у типа вопроса),
+    /// затем сигнал черты, затем нейтральный ответ.
     /// Ответ зависит только от seed, кандидата и типа вопроса: не от порядка вопросов
     /// и не от того, сколько ответов уже выдано. Поэтому его нельзя «перебросить» загрузкой сохранения.
     /// </summary>
@@ -56,6 +57,13 @@ namespace MonstrInvest.Core
             var random = new SeededRandom(StableHash.Combine(_seed, candidateId, questionType.Id));
 
             CandidateSignalContext context = _contextProvider(candidateId, questionType);
+            MotivationAnswer motivationAnswer = SelectMotivationAnswer(context, questionType, random);
+
+            if (motivationAnswer != null)
+            {
+                return new InterviewAnswer(motivationAnswer.TextKey, motivationAnswer.Reaction);
+            }
+
             AnswerFragment selected = SelectBestFragment(context.TraitIds, questionType, context.IsLying, random);
 
             if (selected != null)
@@ -64,6 +72,32 @@ namespace MonstrInvest.Core
             }
 
             return new InterviewAnswer(PickNeutralKey(questionType, random), Reaction.Calm);
+        }
+
+        private static MotivationAnswer SelectMotivationAnswer(
+            CandidateSignalContext context,
+            QuestionTypeDefinition questionType,
+            SeededRandom random)
+        {
+            if (!context.Motivation.HasValue || questionType.MotivationAnswers.Count == 0)
+            {
+                return null;
+            }
+
+            var matching = new List<MotivationAnswer>();
+
+            foreach (MotivationAnswer answer in questionType.MotivationAnswers)
+            {
+                if (answer != null
+                    && answer.Motivation == context.Motivation.Value
+                    && MatchesHonesty(answer.Honesty, context.IsLying)
+                    && !string.IsNullOrWhiteSpace(answer.TextKey))
+                {
+                    matching.Add(answer);
+                }
+            }
+
+            return matching.Count == 0 ? null : random.Pick(matching);
         }
 
         private AnswerFragment SelectBestFragment(

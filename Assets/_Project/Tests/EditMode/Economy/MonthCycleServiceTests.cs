@@ -259,6 +259,19 @@ namespace MonstrInvest.Tests
         }
 
         [Test]
+        public void LastReport_KnowsAboutDefeatBeforeEvent()
+        {
+            Build(RuinousPair());
+            var order = new List<string>();
+            _cycle.MonthReported += report => order.Add("report:" + report.Defeat);
+            _cycle.Defeated += reason => order.Add("defeated");
+
+            RunWeeks(WeeksPerMonth * 2);
+
+            CollectionAssert.AreEqual(new[] { "report:None", "report:NegativeCashMonths", "defeated" }, order);
+        }
+
+        [Test]
         public void PositiveMonth_ResetsNegativeCounter()
         {
             Build(RuinousPair());

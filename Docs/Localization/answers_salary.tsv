@@ -1,0 +1,16 @@
+answer.motivation_money.salary.honest_01	Прошу {salary}, но это с запасом. Меньше {minSalary} не пойду: я считаю каждую монету.	I'm asking for {salary}, but there's some slack in it. I won't go below {minSalary}: I count every coin.
+answer.motivation_money.salary.honest_02	Давайте прямо: {minSalary}, и по рукам. Но если в другом месте дадут больше, уйду туда.	Let's be direct: {minSalary} and we have a deal. But if someone else pays more, I'll go there.
+answer.motivation_stability.salary.honest_01	В резюме {salary}, но мне важнее, чтобы платили вовремя. {minSalary} каждый месяц, и я спокойно сплю.	The resume says {salary}, but being paid on time matters more. {minSalary} every month and I sleep well.
+answer.motivation_stability.salary.honest_02	Хватит и {minSalary}. Лишь бы контора не закрылась через неделю.	{minSalary} is enough. As long as the company doesn't close in a week.
+answer.motivation_career.salary.honest_01	Начну и с {minSalary}. Но через полгода поговорим о повышении.	I can start at {minSalary}. But in six months we talk about a promotion.
+answer.motivation_career.salary.honest_02	{minSalary} на старте меня устроит. А кто у вас тут главный и когда он уходит?	{minSalary} works for a start. So who's in charge here, and when are they leaving?
+answer.motivation_just_need_job.salary.honest_01	Ну, {salary}... Ладно, {minSalary}. Честно, мне бы хоть куда-нибудь.	Well, {salary}... Okay, {minSalary}. Honestly, I'd take anything.
+answer.motivation_just_need_job.salary.honest_02	Соглашусь и на {minSalary}. Меня уже из склепа выселяют.	I'll take {minSalary}. I'm being evicted from my crypt.
+answer.motivation_money.salary.lying_01	{salary}. Там же написано. А что, другие просят меньше?	{salary}. It says so right there. Why, are the others asking for less?
+answer.motivation_money.salary.lying_02	{salary}, и ни монетой меньше! Ну... почти. Деньги для меня главное.	{salary}, and not a coin less! Well... almost. Money comes first for me.
+answer.motivation_stability.salary.lying_01	{salary}. Мне столько всегда... в общем, обычно. Главное, чтобы без задержек, правда?	{salary}. I've always been paid... well, usually. What matters is no delays, right?
+answer.motivation_stability.salary.lying_02	Э-э, {salary}. Это ведь надолго, да? Мне нужно надолго.	Uh, {salary}. This is long-term, yes? I need long-term.
+answer.motivation_career.salary.lying_01	{salary}. Для моего уровня это даже мало. Кстати, когда первое повышение?	{salary}. That's low for my level, really. By the way, when is the first promotion?
+answer.motivation_career.salary.lying_02	{salary}, это ставка на вырост. Вы же видите потенциал? Видите?	{salary}, that's a rate to grow into. You do see the potential? You see it?
+answer.motivation_just_need_job.salary.lying_01	{salary}? То есть да, {salary}. А вы уже решаете? Можно прямо сегодня начать?	{salary}? I mean yes, {salary}. Are you deciding already? Can I start today?
+answer.motivation_just_need_job.salary.lying_02	Написано {salary}... Это не я торгуюсь, это резюме торгуется. Но место мне очень нужно.	It says {salary}... I'm not haggling, the resume is. But I really need this job.

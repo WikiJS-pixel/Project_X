@@ -58,6 +58,16 @@ namespace MonstrInvest.Tests
             return questionType;
         }
 
+        protected static MotivationAnswer CreateMotivationAnswer(Motivation motivation, HonestyFilter honesty, string textKey, Reaction reaction)
+        {
+            var answer = new MotivationAnswer();
+            SetPrivateField(answer, "_motivation", motivation);
+            SetPrivateField(answer, "_honesty", honesty);
+            SetPrivateField(answer, "_textKey", textKey);
+            SetPrivateField(answer, "_reaction", reaction);
+            return answer;
+        }
+
         protected static void SetPrivateField(object target, string fieldName, object value)
         {
             FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);

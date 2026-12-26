@@ -1,0 +1,37 @@
+/* Реплика босса: портрет-заглушка и «облачко» с текстом. Планёрка и отчёт месяца. */
+.boss-line {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-bottom: var(--space-3);
+}
+
+.boss-line__portrait {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    margin-right: var(--space-3);
+    border-width: 4px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-accent);
+}
+
+.boss-line__bubble {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    justify-content: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.boss-line__name {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
+}
+
+.boss-line__text {
+    white-space: normal;
+}
