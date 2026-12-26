@@ -1,10 +1,17 @@
 # Контракт кода и данных — МонстрИнвест
 
-> **Версия 1.5 · 24.12.2026**
+> **Версия 1.6 · 26.12.2026**
 > Этот файл — договор между разработчиками. Код, который ему не соответствует, не проходит ревью.
 > Меняется **только через Pull Request**, который одобрили **оба**. При каждом изменении поднимаем версию и пишем строку в `Docs/DECISIONS.md`.
 
 Связанные документы: `Docs/GDD.md` (что делаем), `Docs/DECISIONS.md` (почему так решили).
+
+### Изменения в 1.6
+- F3: интервью работает на кандидатах из `CandidateGenerator`; ложь считается по пунктам резюме, которые проверяет вопрос: `CheckedFields` у `QuestionTypeDefinition`, `CandidateSignalContexts` (разделы 4.4, 5, Р-28).
+- F3: `UiText` принимает локализуемые подстановки `LocalizedArgument`; строки с `{...}` обязаны быть помечены Smart (разделы 5, 7).
+- F6, часть 3: месячный цикл `MonthCycleService`, `MonthReport`, `MonthGoals`, `MonthGoalsSchedule`, `DefeatRules`, контракт штата `IWorker` / `IWorkforce`; новые поля `CompanyState` (раздел 5, Р-39…Р-42).
+- F4 + F6: штат хранится в `CompanyState.Employees`, добавляет `CompanyService.AddEmployee` (Р-33); `CompanyWorkforce` передаёт его в месячный цикл; `InterviewService.TrySpendSlots` списывает слоты за обратную связь (Р-34) (раздел 5).
+- `BalanceConfig`: запланировано поле `MonthGoals` (раздел 4.8, Р-40).
 
 ### Изменения в 1.5
 - F4, шаг 2: `OfferService` (оффер, найм, отказы), `OfferStatus`, `OfferSettings` в `Core/Offer/`; у `Employee` добавлены `MinLoyalty`/`MaxLoyalty` и проверка недели найма (раздел 5, Р-35…Р-38).
@@ -205,6 +212,9 @@ Assets/
 | `SlotCost` | `int` | 1 или 2 |
 | `RequiresPreviousJob` | `bool` | `true` у звонка на прошлую работу |
 | `NeutralAnswerKeys` | `List<string>` | Ответы, когда ни одна черта не дала своего |
+| `CheckedFields` | `List<ResumeField>` | Какие пункты резюме проверяет вопрос. Кандидат лжёт в ответе, если приукрасил хотя бы один из них (Р-28). Пустой список — на этом вопросе ложь не проявляется |
+
+Раскладка `CheckedFields`: `question_skills` — `Experience`, `Education`; `question_practical` — `Experience`; `question_reference_call` — `PreviousJobs`; `question_salary` — `Salary`; `question_situational` и `question_personal` — пусто. Каждый пункт `ResumeField` должен проверять хотя бы один тип вопроса (есть тест).
 
 ### 4.5. `VacancyDefinition` — должность (F1)
 | Поле | Тип | Смысл |
@@ -265,6 +275,7 @@ Assets/
 | `MonthsPerStage` | `int` | 3 (этап компании меняется по календарю) |
 | `OrderPrice` | `int` | задаём на прототипе (выручка с одного отгруженного заказа) |
 | `OrdersPerProductivityPoint` | `float` | задаём на прототипе (заказов в неделю на единицу продуктивности) |
+| `MonthGoals` | `List<MonthGoals>` | задаём на прототипе. Поля записи: `SalesPlan`, `ShipmentPlan`, `Budget` (`int`). Позиция в списке — номер месяца, дальше конца списка повторяется последняя запись. **Поля в ассете ещё нет**, пока цели передаются в `MonthGoalsSchedule` (Р-40) |
 
 > `BalanceConfig` создан (Р-31), пока в нём только поля F4. Остальные числа по-прежнему передаются в сервисы параметрами (`EconomyParameters`, конструктор `GameCalendar`), а `QuestionSlotsPerCandidate` остаётся константой `InterviewService.SlotsPerCandidate`: переносим в конфиг по одному сервису, предупредив владельца. Числа F4 читаются через `GetOfferTierSalaryMultiplier(OfferTier)` и `GetRejectionReputationDelta(RejectionKind)`; если длина массива не равна 3, метод бросает `InvalidOperationException`. Порядок значений в `OfferTier` и `RejectionKind` менять нельзя: по нему индексируются массивы.
 
@@ -280,14 +291,14 @@ Assets/
 
 | Модель | Ключевые поля | Фича |
 |---|---|---|
-| `Candidate` | `Id`, `SpeciesId`, `NameKey`, `VacancyId`, `TraitIds` (`List<string>`), `Motivation` (`Money`/`Stability`/`Career`/`JustNeedJob`), `ExpectedSalary`, `MinSalary`, `Productivity` (`float`, пока не используется, Р-22), `EmbellishedFields` (`List<ResumeField>`), `HasPreviousJob`, `IsStar`. Резюме (видит игрок): `ClaimedExperienceYears`, `ClaimedEducationKey`, `LastCompanyKey`. Правда (скрыта): `RealExperienceYears`, `RealEducationKey`. Вычисляемое: `IsLying` (есть хотя бы один приукрашенный пункт) | F1 |
+| `Candidate` | `Id`, `SpeciesId`, `NameKey`, `VacancyId`, `TraitIds` (`List<string>`), `Motivation` (`Money`/`Stability`/`Career`/`JustNeedJob`), `ExpectedSalary`, `MinSalary`, `Productivity` (`float`, пока не используется, Р-22), `EmbellishedFields` (`List<ResumeField>`), `HasPreviousJob`, `IsStar`. Резюме (видит игрок): `ClaimedExperienceYears`, `ClaimedEducationKey`, `LastCompanyKey`. Правда (скрыта): `RealExperienceYears`, `RealEducationKey`. Вычисляемое: `IsLying` (есть хотя бы один приукрашенный пункт; подбор ответов его не использует, Р-28) | F1 |
 | `ResumeField` (enum) | `Experience`, `Education`, `PreviousJobs`, `Salary` | F1 |
 | `InterviewRound` | `VacancyId`, `CandidateIds`, `SlotsTotal`, `SlotsLeft`, `Notes` (`List<NoteEntry>`) | F3 |
 | `NoteEntry` | `CandidateId`, `QuestionTypeId`, `TextKey`, `Reaction`, `PlayerMark` (`None`/`Plus`/`Minus`/`Question`) | F3 |
 | `Offer` | `CandidateId`, `Tier` (`BelowMin`/`AroundMin`/`AboveExpected`), `Salary` | F4 |
 | `Rejection` | `CandidateId`, `Kind` (`Template`/`Silence`/`Feedback`) | F4 |
 | `Employee` | `Id`, `CandidateSnapshot` (копия `Candidate`), `Salary`, `OfferTier`, `HiredWeek`, `Loyalty` (0–100) | F4 |
-| `CompanyState` | `Week`, `Stage`, `Cash`, `Morale`, `Reputation`, `BossTrust`, `SalesPlan`, `ShipmentPlan`, `Flags` (`List<string>`), `EventCooldowns` (`List<EventCooldown>`). Добавим позже: `Employees` (с F4), `CauseLog` (с F5), `RandomState` (с сохранениями) | F6 |
+| `CompanyState` | `Week`, `Stage`, `Cash`, `Morale`, `Reputation`, `BossTrust`, `SalesPlan`, `ShipmentPlan`, `MonthSoldOrders`, `MonthShippedOrders` (`float`, накоплено с начала месяца), `NegativeMonthsInRow`, `Defeat` (`DefeatReason`), `Employees` (`List<Employee>`), `Flags` (`List<string>`), `EventCooldowns` (`List<EventCooldown>`). Добавим позже: `CauseLog` (с F5), `RandomState` (с сохранениями) | F6 |
 | `EventCooldown` | `EventId`, `WeeksLeft` | F6 |
 | `CauseRecord` | `Week`, `EventId`, `Links` (`List<CauseLink>`), `MetricDeltas` | F5 |
 | `CauseLink` | `Kind` (`Trait`/`Hire`/`Offer`/`Flag`/`Metric`/`Choice`), `RefId`, `TextKey` | F5 |
@@ -299,28 +310,42 @@ Assets/
 - **Время** — номер недели `Week` (`int`, с 1). Месяц считается: `(Week - 1) / WeeksPerMonth + 1`. Отдельно месяц не храним.
 
 ### Сервисы и типы подбора ответов (F3)
-- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`. `CheckAsk` и `Ask` возвращают `AskStatus` (`Ok`, `NoRound`, `UnknownCandidate`, `NoPreviousJob`, `AlreadyAsked`, `NotEnoughSlots`). Один тип вопроса одному кандидату можно задать только один раз (Р-17). Слоты — общий пул на раунд: `SlotsPerCandidate` на каждого кандидата.
+- `InterviewService` (`Core/Interview/`) — единственный владелец `InterviewRound`: управляет стартом раунда, проверкой возможности вопроса (`CheckAsk`), списанием слотов (`Ask`), добавлением записей в блокнот и установкой флажков (`SetMark`), рассылая события `RoundStarted`, `QuestionAsked`, `MarkChanged`. `TrySpendSlots(count)` тратит слоты не на вопрос (обратная связь при отказе, Р-34); если их не хватает, возвращает `false` и ничего не меняет. `CheckAsk` и `Ask` возвращают `AskStatus` (`Ok`, `NoRound`, `UnknownCandidate`, `NoPreviousJob`, `AlreadyAsked`, `NotEnoughSlots`). Один тип вопроса одному кандидату можно задать только один раз (Р-17). Слоты — общий пул на раунд: `SlotsPerCandidate` на каждого кандидата.
 - `IAnswerSource` и `InterviewAnswer` (`Core/Interview/`) — источник ответа (`TextKey`, `Reaction`) для `InterviewService`.
 - `HonestyFilter` (`Any`, `OnlyWhenLying`, `OnlyWhenHonest`), `AnswerFragment` и `CandidateSignalContext` (`Core/Interview/`) — фильтр фрагментов сигнала черты и контекст кандидата при подборе ответа.
+- `CandidateSignalContexts` (`Core/Interview/`) — собирает `CandidateSignalContext` из `Candidate` и типа вопроса: `IsLying` = приукрашен хотя бы один пункт из `CheckedFields` (Р-28).
 - `SignalAnswerSource` (`Core/Interview/`) — подбирает подходящий `AnswerFragment` по чертам кандидата, `QuestionTypeDefinition` и `HonestyFilter` с учётом `Priority`; среди равных выбирает отдельный `SeededRandom` на каждый вопрос (seed = `StableHash(seed, кандидат, тип вопроса)`), поэтому ответ не зависит от порядка вопросов, а при отсутствии совпадений откатывается на `NeutralAnswerKeys` с `Reaction.Calm`; если нейтральных ответов нет, бросает исключение (ошибка контента).
-- `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета и аргументы подстановок для локализации).
-- `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана.
+- `IInterviewCandidate` (`Game/Screens/Interview/`) — экранный контракт данных кандидата (включая `NameKey`, `HasPreviousJob`, цвет заглушки портрета, данные карточки `Resume` (`ResumeData`) и аргументы подстановок для локализации).
+- `InterviewCandidateFactory` (`Game/Screens/Interview/`) — собирает `CandidateInterviewAdapter` из `Candidate`, вида и вакансии.
+- `UiText` (`Game/Components/`) — поддерживает привязку к указанной таблице (`UiTable`, `AnswersTable`, `ContentTable`), передачу аргументов подстановки и снятие привязки (`Unbind`) при скрытии экрана. Аргумент `LocalizedArgument(таблица, ключ)` подставляется переводом и обновляется при смене языка, остальные значения — как есть.
 
 ### Календарь, компания и экономика (F6)
 - `GameCalendar` (`Core/Calendar/`) — по номеру недели считает месяц, неделю в месяце и этап компании. Этап меняется каждые `MonthsPerStage` месяцев по календарю и не превышает 4.
-- `CompanyService` (`Core/Company/`) — единственный владелец `CompanyState`: метрики (`Get`, `Change`: мораль, репутация и доверие зажимаются в 0–100, касса нет), ход времени (`EndWeek`), флаги (`HasFlag`, `SetFlag`, `ClearFlag`) и кулдауны событий (`GetCooldown`, `SetCooldown`). События: `MetricChanged`, `WeekEnded`, `MonthEnded`, `WeekStarted`, `MonthStarted`, `StageChanged`. Порядок в `EndWeek`: `WeekEnded` → `MonthEnded` (если месяц закончился) → обновление состояния → `WeekStarted` → `MonthStarted` → `StageChanged`. С флагами и кулдаунами работаем только через сервис.
+- `CompanyService` (`Core/Company/`) — владелец `CompanyState`: штат (`AddEmployee`; повтор `Id` или кандидата — исключение), метрики (`Get`, `Change`: мораль, репутация и доверие зажимаются в 0–100, касса нет), ход времени (`EndWeek`), флаги (`HasFlag`, `SetFlag`, `ClearFlag`) и кулдауны событий (`GetCooldown`, `SetCooldown`). События: `EmployeeAdded`, `MetricChanged`, `WeekEnded`, `MonthEnded`, `WeekStarted`, `MonthStarted`, `StageChanged`. Порядок в `EndWeek`: `WeekEnded` → `MonthEnded` (если месяц закончился) → обновление состояния → `WeekStarted` → `MonthStarted` → `StageChanged`. С флагами и кулдаунами работаем только через сервис.
 - `EconomyRole` (`Core/Economy/`) — на что должность влияет в экономике; задаётся у `VacancyDefinition`.
 - `EconomyParameters`, `ProductivityCalculator`, `ProductionCalculator`, `SettlementCalculator`, `TeamMoraleCalculator`, `WorkerOutput`, `WeeklyProduction`, `MonthSettlement` (`Core/Economy/`) — формулы GDD, раздел 10, как чистые функции. Продуктивность: `P = базовая × ∏ множителей черт × K морали × K синергии` (K синергии пока 1). Выпуск считается по неделям: Sales даёт «Продано», Shipping — «Отгружено». Выручка за месяц = `min(Продано, Отгружено) × цена`, дробные заказы округляются вниз. Зарплаты и аренда списываются при расчёте месяца, события меняют кассу сразу. Числа берутся из `EconomyParameters`, позже из `BalanceConfig`.
 - `StableHash` (`Core/Common/`) — стабильный хэш строк (FNV-1a) для получения seed из нескольких значений. `string.GetHashCode` для этого не годится.
 
+### Месячный цикл и поражение (F6)
+- `MonthCycleService` (`Core/Economy/`) — подписан на события `CompanyService`. `Start()` подписывает сервис и выдаёт цели текущего месяца, `Dispose()` отписывает. События: `MonthPlanned` (данные планёрки), `MonthReported` (данные отчёта), `Defeated`.
+  - `WeekEnded`: выпуск недели считается по морали, с которой неделя началась, и копится в `CompanyState`; затем черты штата меняют мораль (Р-39).
+  - `MonthEnded`: расчёт, изменение кассы, `MonthReport`, обнуление накопленного, проверка поражения.
+  - `MonthStarted`: планы месяца записываются в `CompanyState`, бюджет начисляется в кассу (Р-40).
+- Исключение из правила о владельце: накопленные заказы, планы, `NegativeMonthsInRow` и `Defeat` в `CompanyState` пишет `MonthCycleService`. Метрики он меняет только через `CompanyService.Change`.
+- `MonthGoals`, `MonthGoalsSchedule` (`Core/Economy/`) — планы и бюджет по месяцам.
+- `MonthReport` (`Core/Economy/`) — план и факт, `MonthSettlement`, касса до и после расчёта, метрики на конец месяца.
+- `DefeatReason` (`None`, `NegativeCashMonths`, `BossTrustLost`), `DefeatRules` (`Core/Economy/`) — условия поражения из GDD, раздел 10. Доверие босса = 0 завершает игру сразу, не дожидаясь отчёта (Р-41). После поражения цикл ничего не считает.
+- `IWorker` (`Vacancy`, `Traits`, `Salary`) и `IWorkforce` (`Members`) (`Core/Economy/`) — штат глазами экономики: определения вместо `Id`. Состав читается в конце каждой недели: нанятый на неделе N даёт выпуск уже за неделю N. Зарплата списывается за полный месяц всем, кто в штате на момент расчёта (Р-42).
+- `CompanyWorkforce` (`Core/Economy/`) — реализация `IWorkforce` поверх `CompanyState.Employees`: находит должность и черты по `Id` в переданных списках определений (позже — через `ContentDatabase`). Неизвестный `Id` — исключение (ошибка контента).
+
 ### Оффер, найм и отказы (F4)
 - `OfferTier` (`BelowMin`, `AroundMin`, `AboveExpected`) и `RejectionKind` (`Template`, `Silence`, `Feedback`) (`Core/Offer/`): порядок значений фиксирован, по нему `BalanceConfig` хранит массивы.
 - `Offer`: пустой `CandidateId` и отрицательная зарплата запрещены. `Rejection`: пустой `CandidateId` запрещён.
-- `Employee`: `Id` (`emp_0001`) выдаёт `OfferService`, неделя найма начинается с первой (раньше — `ArgumentOutOfRangeException`), лояльность зажимается в `MinLoyalty`…`MaxLoyalty` (0–100, `Math.Clamp`). Пока список сотрудников хранит `OfferService`; перенос в `CompanyState` и метод в `CompanyService` — после согласования (Р-33, Р-35).
+- `Employee`: `Id` (`emp_0001`) выдаёт `OfferService`, неделя найма начинается с первой (раньше — `ArgumentOutOfRangeException`), лояльность зажимается в `MinLoyalty`…`MaxLoyalty` (0–100, `Math.Clamp`). Штат хранит `CompanyState.Employees`. Пока `OfferService` держит и свой список, их связывает подписка `offerService.CandidateHired += companyService.AddEmployee`; свой список он уберёт при переходе (Р-33, Р-35).
 - `OfferCalculator` (`Core/Offer/`): зарплата ступеней `BelowMin` и `AroundMin` считается от `Candidate.MinSalary`, ступени `AboveExpected` от `Candidate.ExpectedSalary`; результат умножается на множитель из `BalanceConfig` и округляется от половины вверх (`MidpointRounding.AwayFromZero`) (Р-30). `ExceedsBossCeiling` возвращает true, когда зарплата оффера больше `VacancyDefinition.SalaryMax`: это потолок босса (Р-29). Калькулятор состояние не меняет.
 - `OfferService` (`Core/Offer/`): `MakeOffer(кандидаты раунда, id, ступень, вакансия, вид отказа)` возвращает `OfferStatus` (`Hired`, `HiredOverCeiling`, `Declined`, `UnknownCandidate`, `AlreadyHired`). Оффер берётся у `OfferCalculator`. Если зарплата ниже `MinSalary` кандидата, он отказывается и ничего не меняется (Р-36). Иначе сотрудник нанимается; при оффере выше потолка босса падает `BossTrust` (Р-37); остальным кандидатам раунда выдаётся отказ выбранного вида, повторно никому (Р-38). Метрики меняет через делегат `Action<MetricType, int>` (в игре это `CompanyService.Change`), неделю берёт через `Func<int>`. Состояние хранит в `Employees` и `Rejections`, события `CandidateHired`, `CandidateRejected`. `Preview` показывает оффер без изменений.
 - `OfferSettings` (`Core/Offer/`): штраф доверия босса за оффер выше потолка, стартовая лояльность, изменение репутации по видам отказа. Числа временные, до переноса в `BalanceConfig` (Р-38).
-- Изменение репутации за отказ берётся из `RejectionReputationDelta` (Р-32). Стоимость обратной связи в слотах вопроса пока не определена (Р-34).
+- Изменение репутации за отказ берётся из `RejectionReputationDelta` (Р-32). Обратная связь стоит один непотраченный слот за кандидата (Р-34): `InterviewService.TrySpendSlots(1)`; `OfferService` его пока не вызывает.
 
 ---
 
@@ -345,6 +370,8 @@ Assets/
   - `event.zombie_lunch.choice.02`
   - `ui.interview.ask_button`
 - Подстановки в тексте — именованные: `{name}`, `{species}`, `{lastCompany}`, `{vacancy}`, `{salary}`.
+- Строка с подстановкой `{...}` помечается **Smart** в обоих языках, иначе игра упадёт с `FormatException` (проверяет `LocalizationFormatTests`).
+- Ключи в ассетах видов и вакансий должны быть в таблице `Content` на обоих языках (проверяет `ContentKeysExistTests`).
 - Пишем сначала по-русски, английский добавляем вторым проходом (решение Р-8). Пустой перевод перед релизом — ошибка.
 - **В UXML текста нет вообще.** Строки привязываются к элементам в коде: `UiText.Bind(element, key)` в методе `OnBind()` экрана. Ключ — константа в контроллере экрана: `private const string TitleKey = "ui.settings.title";`.
 - `UiText` (`Game/Components/`) при смене языка сам обновляет все привязанные строки. Привязки экрана снимаются в `OnHidden()`.
